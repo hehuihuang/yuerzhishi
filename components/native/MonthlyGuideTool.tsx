@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import { redFlagsForMonth } from "@/lib/growth/red-flags";
 import {
   dayAge,
   monthAge,
@@ -228,6 +229,9 @@ export function MonthlyGuideTool({ t, idPrefix = "monthly" }: { t: Strings; idPr
     if (typeof window !== "undefined") window.print();
   };
 
+  /** The month's "see a doctor" red flags — shown for every month 0–36, printed with the list. */
+  const redFlags = result ? redFlagsForMonth(result.months) : null;
+
   /** Every key claim carries the line that says where it comes from and when it was checked. */
   const sourceLine = (claim: string, who: string, href: string) => (
     <p className="block-source">
@@ -351,6 +355,7 @@ export function MonthlyGuideTool({ t, idPrefix = "monthly" }: { t: Strings; idPr
       {!result && !tooOld && !error ? <p className="result-empty">{t.monthlyEmpty}</p> : null}
 
       {result ? (
+        <>
         <div className="result result-compact" data-tool-result data-tool-output>
           <div className="result-head">
             <p className="result-age">
@@ -408,6 +413,28 @@ export function MonthlyGuideTool({ t, idPrefix = "monthly" }: { t: Strings; idPr
               </section>
             </div>
 
+            {redFlags ? (
+              <section className="red-flags" data-red-flag="month" data-credit="monthly-doctor">
+                  <h3>{t.monthlyDoctor}</h3>
+                  <ul className="red-flag-list">
+                    {redFlags.items.map((flag) => (
+                      <li key={flag.domain}>
+                        <span className="red-flag-domain">{flag.domain}</span>
+                        {"："}
+                        <span className="red-flag-text">{flag.text}</span>
+                      </li>
+                    ))}
+                    <li>
+                      <span className="red-flag-domain">{t.monthlyRegression}</span>
+                      {"："}
+                      <span className="red-flag-text">{redFlags.regression}</span>
+                    </li>
+                  </ul>
+                  <p className="red-flag-note">{t.monthlyDoctorNote}</p>
+                  {sourceLine(t.monthlyDoctor, t.monthlySourceCdc, MILESTONE_SOURCE)}
+                </section>
+            ) : null}
+
             <div className="bands">
               <h3 className="bands-title">{t.monthlyBands}</h3>
               <div className="bands-grid">
@@ -440,6 +467,8 @@ export function MonthlyGuideTool({ t, idPrefix = "monthly" }: { t: Strings; idPr
               {sourceLine(t.monthlyBands, t.monthlySourceWhoGrowth, GROWTH_SOURCE)}
             </div>
           </div>
+
+        </div>
 
           <div className="remind">
             <label className="remind-toggle" htmlFor={fieldId("remind")}>
@@ -474,8 +503,7 @@ export function MonthlyGuideTool({ t, idPrefix = "monthly" }: { t: Strings; idPr
               </p>
             ) : null}
           </div>
-        </div>
-      ) : null}
+      </>) : null}
 
       {warn ? (
         <p className="tool-warn" role="status">

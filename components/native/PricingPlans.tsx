@@ -14,6 +14,14 @@ import {
 
 type PlanItem = { title: string; body?: string };
 
+// The RMB figures the pricing contract prints beside the dollar price
+// (pricing.md mon-impl-1: 家庭版 $2.90 标 ¥21，多宝版 $5.90 标 ¥42；年付按同一汇率
+// 写明人民币总额：$29 ≈ ¥209，$59 ≈ ¥425).
+const CNY: Record<string, { month: number; year: number }> = {
+  pro: { month: 21, year: 209 },
+  family: { month: 42, year: 425 },
+};
+
 /**
  * The four plan cards and the billing switch above them. The figure a card
  * shows large is what the buyer pays today: the monthly amount, or the yearly
@@ -75,6 +83,7 @@ export function PricingPlans({
           const item = items[i] ?? { title: "" };
           const sub = plan.kind === "sub";
           const showYear = yearly && sub;
+          const cny = CNY[plan.id];
           const amount = sub
             ? showYear
               ? monthlyEquivalent(plan.yearly ?? 0)
@@ -99,6 +108,11 @@ export function PricingPlans({
                       <span className="plan-per">
                         {sub ? t.monthlyUnit : t.oneTimeLabel}
                       </span>
+                      {cny ? (
+                        <span className="plan-cny">
+                          {showYear ? `（按年约 ¥${cny.year}）` : `（约 ¥${cny.month}）`}
+                        </span>
+                      ) : null}
                     </>
                   )}
                 </p>

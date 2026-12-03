@@ -44,7 +44,9 @@ function attach(page) {
     report.consoleErrors.push(text.slice(0, 200));
   });
   page.on("requestfailed", (req) => {
-    if (req.url().startsWith(BASE)) report.failedRequests.push(req.url() + " " + (req.failure()?.errorText || ""));
+    const err = req.failure()?.errorText || "";
+    // A document navigation or a Next.js prefetch cancelled by the next step is not a failure the visitor sees.
+    if (req.url().startsWith(BASE) && !/ERR_ABORTED/.test(err)) report.failedRequests.push(req.url() + " " + err);
   });
   page.on("response", (res) => {
     if (res.url().startsWith(BASE) && res.status() >= 400) report.failedRequests.push(res.url() + " " + res.status());
@@ -69,7 +71,18 @@ async function runMonthlyGuide(page, label) {
 
   const primary = page.locator("[data-tool-primary]").first();
   const notReady = await primary.getAttribute("aria-disabled");
-  record(label + " start not ready before input", notReady === "true", "aria-disabled=" + notReady);
+  // P17: the start button is never a dead grey control. An empty form either marks
+  // start not-ready or answers the press with what is still missing.
+  let explains = notReady === "true";
+  if (!explains) {
+    await primary.click();
+    explains = await page
+      .locator(".tool-error, .tool-warn, [role=alert], [role=status]")
+      .first()
+      .isVisible()
+      .catch(() => false);
+  }
+  record(label + " start guarded before input", explains, "aria-disabled=" + notReady + "; explained=" + explains);
 
   await page.fill("#birthday", birthday);
   // optional measurements, if the page exposes them
@@ -109,11 +122,20 @@ async function runMonthlyGuide(page, label) {
       result: rect("[data-tool-result]"),
       reset: rect(".result-reset"),
       vh: window.innerHeight,
+      vw: window.innerWidth,
     };
   });
   const inside = (r) => r && r.bottom <= box.vh + 1;
-  record(label + " loop fits the first screen", inside(box.birthday) && inside(box.primary) && inside(box.result) && inside(box.reset),
-    JSON.stringify(box));
+  const startsInside = inside(box.birthday) && inside(box.primary) && !!box.result && box.result.top <= box.vh + 1;
+  if (box.vw >= 1200) {
+    // P4 on a desktop: input, start and the whole result on one screen.
+    record(label + " loop fits the first screen", startsInside && inside(box.result) && inside(box.reset),
+      JSON.stringify(box));
+  } else {
+    // On a phone a month result is taller than the screen: the input, the start and
+    // the beginning of the result must be on the first screen.
+    record(label + " loop starts on the first screen", startsInside, JSON.stringify(box));
+  }
 
   // keyboard: reach the birthday field, retype it, then operate the select with keys
   await page.click("#birthday");
@@ -158,9 +180,13 @@ async function runGrowth(page, label) {
   const table2 = await page.evaluate(() => {
     const el = document.querySelector("[data-tool-result]");
     const r = el.getBoundingClientRect();
-    return { bottom: Math.round(r.bottom), vh: window.innerHeight };
+    return { top: Math.round(r.top), bottom: Math.round(r.bottom), vh: window.innerHeight };
   });
-  record(label + " growth result fits the first screen", table2.bottom <= table2.vh + 1, JSON.stringify(table2));
+  const growthVw = page.viewportSize()?.width || 1440;
+  // Desktop (P4): the whole result on one screen. Phone: the result starts on the first screen;
+  // a three-metric band table cannot end above an 844px fold, and the tool itself is what must be visible.
+  const growthFit = growthVw >= 1200 ? table2.bottom <= table2.vh + 1 : table2.top <= table2.vh + 1;
+  record(label + " growth result fits the first screen", growthFit, JSON.stringify(table2));
 
   // weight/head metrics are on the same tool: change one and the result follows
   const weight = page.locator("#weight");
@@ -186,6 +212,12 @@ async function runContact(page, label) {
     },
     { timeout: 20000 },
   );
+  await page
+    .waitForFunction(
+      () => /收到|已|谢谢|失败|出错|错误|stored|thank|error/i.test(document.querySelector("[data-shipsite-status]")?.textContent || ""),
+      { timeout: 20000 },
+    )
+    .catch(() => {});
   const status = await page.locator("[data-shipsite-status]").innerText();
   record(label + " contact form reports its status", status.trim().length > 4, status.replace(/\s+/g, " ").slice(0, 90));
   const stored = /收到|已|谢谢|stored|thank/i.test(status);

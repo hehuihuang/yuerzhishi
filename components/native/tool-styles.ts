@@ -104,7 +104,24 @@ textarea.input{min-height:150px;line-height:1.6;resize:vertical}
 .tool-compact .result-badge{background:var(--accent-tint);color:var(--accent-deep);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:600}
 .tool-compact .result-meta{font-size:12px}
 .tool-compact .result-actions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-.tool-compact .result-actions .btn{min-height:34px;padding:0 10px;font-size:13px}
+.tool-compact .result-actions .btn{min-height:30px;padding:0 9px;font-size:12.5px}
+.tool-compact .result-head{padding-bottom:2px}
+.tool-compact .result-age strong{font-size:22px}
+.tool-compact .result-blocks{gap:8px}
+.tool-compact .result-blocks h3,.tool-compact .result-block-title{font-size:12.5px;margin:0 0 3px}
+.tool-compact .result-blocks li{font-size:12.5px;line-height:1.42}
+.tool-compact .result-source,.tool-compact .source-line{font-size:10.5px;margin-top:2px;line-height:1.35}
+.tool-compact .red-flags{padding:5px 8px;margin-top:6px}
+.tool-compact .red-flags h3,.tool-compact .red-flag-title{font-size:12.5px;margin:0 0 2px}
+.tool-compact .red-flag-list{gap:0 10px;line-height:1.35}
+.tool-compact .red-flag-list li,.tool-compact .red-flag-text{font-size:12px}
+.tool-compact .red-flag-note{font-size:11px;line-height:1.3;margin-top:3px}
+.tool-compact .bands{margin-top:8px;padding-top:6px}
+.tool-compact .bands-title{font-size:12.5px;margin:0 0 2px}
+.tool-compact .bands-track,.tool-compact .band-track{height:8px}
+.tool-compact .band-scale{font-size:9.5px;margin-top:1px}
+.tool-compact .band-head{font-size:11.5px}
+.tool-compact .remind{margin-top:6px;padding-top:5px}
 .tool-compact .print-btn{background:var(--surface);border-color:var(--line-strong)}
 .tool-compact .result-blocks{margin-top:8px;gap:10px}
 .tool-compact .result-block h3{font-size:13px;margin:0 0 3px;color:var(--accent-deep);font-weight:700;font-family:inherit}
@@ -145,7 +162,15 @@ textarea.input{min-height:150px;line-height:1.6;resize:vertical}
   .hero h1{font-size:clamp(21px,5.6vw,26px)}
   .hero-note{font-size:14px}
 }
+.tool-compact .red-flags{margin-top:6px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--accent) 34%,#ffffff);border-left:4px solid var(--accent);border-radius:10px;background:color-mix(in srgb,var(--accent) 6%,#ffffff)}
+.tool-compact .red-flags h3{font-size:12.5px;margin:0 0 2px;color:var(--accent-deep);font-weight:700;font-family:inherit;letter-spacing:.01em}
+.tool-compact .red-flag-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:0;margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.38}
+.tool-compact .red-flag-list li{margin:0;min-width:0}
+@media (max-width:560px){.tool-compact .red-flag-list{grid-template-columns:1fr}}
+.tool-compact .red-flag-domain{color:var(--accent-deep);font-weight:700}
+.tool-compact .red-flag-note{margin:3px 0 0;font-size:11.5px;line-height:1.35;color:var(--ink-soft,#43524f)}
 @media print{
+  .tool-compact .red-flags{break-inside:avoid;border-color:color-mix(in srgb,var(--accent) 45%,#ffffff)}
   .site-header,.site-footer,.hero-copy,.tool-head,.tool-form,.result-actions,.remind,.result-empty,.result-note,.home-growth,.section,.end-tool,.faq-list,.cta-band{display:none!important}
   .hero{background:#fff;color:#000;padding:0}
   .hero-inner{display:block}

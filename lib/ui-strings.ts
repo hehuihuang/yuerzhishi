@@ -138,6 +138,9 @@ const zh = {
   monthlyDaysSuffix: " 天",
   monthlyCoverage: "这个工具覆盖 0–36 个月；更大的孩子请看生长曲线，或直接问儿科医生。",
   monthlyNote: "要注意",
+  monthlyDoctor: "这些情况去医院",
+  monthlyDoctorNote: "科普参考，不构成诊疗建议，异常请就医（儿保科或儿科）。",
+  monthlyRegression: "退步",
   monthlyEat: "吃什么",
   monthlyDo: "做什么",
   monthlyBands: "这个月龄的参考区间",
@@ -330,6 +333,9 @@ const en: Strings = {
   monthlyRemindNet: "No connection. Try again in a moment.",
   monthlyRemindBad: "That email address does not look right.",
   monthlyRemindNote: "Unchecked by default; one-click unsubscribe whenever you like.",
+  monthlyDoctor: "See a doctor for these signs",
+  monthlyDoctorNote: "For general guidance only, not a diagnosis. If you see any of these, see a paediatrician.",
+  monthlyRegression: "Going backwards",
 };
 
 const TABLES: Record<string, Strings> = { zh, "zh-cn": zh, en, "en-us": en };

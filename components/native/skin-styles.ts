@@ -112,6 +112,7 @@ export const skinStyles = `
 /* ---------- pricing: the popular marker sits on the price row, not above it ---------- */
 .plan-price-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 var(--sp3)}
 .plan-price-row .plan-price{margin:0}
+.plan-price-row .plan-cny{font-size:1rem;font-weight:600;color:var(--muted);white-space:nowrap}
 .plan-badge{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;line-height:1.4}
 .plan-head{gap:10px}
 
