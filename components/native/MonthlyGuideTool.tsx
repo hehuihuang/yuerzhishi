@@ -246,7 +246,7 @@ export function MonthlyGuideTool({ t, idPrefix = "monthly" }: { t: Strings; idPr
       data-tool="monthly-guide"
       data-capability="monthly-guide"
       data-operation="tool-spec"
-      data-state={result ? "success" : error ? "error" : "idle"}
+      data-state={result || tooOld ? "success" : error ? "error" : "idle"}
     >
       <div className="tool-head">
         <h2 className="tool-title" id={fieldId("title")}>
@@ -341,9 +341,11 @@ export function MonthlyGuideTool({ t, idPrefix = "monthly" }: { t: Strings; idPr
       ) : null}
 
       {tooOld ? (
-        <p className="result-note" role="status">
-          {t.monthlyCoverage}
-        </p>
+        <div className="result result-compact" data-tool-result data-tool-output>
+          <p className="result-note" role="status">
+            {t.monthlyCoverage}
+          </p>
+        </div>
       ) : null}
 
       {!result && !tooOld && !error ? <p className="result-empty">{t.monthlyEmpty}</p> : null}

@@ -32,6 +32,23 @@ export function PricingPlans({
   const [billing, setBilling] = useState<Billing>(DEFAULT_BILLING);
   const yearly = billing === "year";
 
+  // Each tier's note says which tier and period it is and what opening it will
+  // bring, so the four cards do not repeat one identical line.
+  const soonFor = (planId: string) => {
+    switch (planId) {
+      case "pro":
+        return "家庭版按月，开放后在这里开通，现在免费版照常读";
+      case "pro-annual":
+        return "家庭版按年，开放后在这里开通，比按月省两个月";
+      case "family":
+        return "多宝版按月，开放后在这里开通，3 个宝宝各一份清单";
+      case "family-annual":
+        return "多宝版按年，开放后在这里开通，比按月省两个月";
+      default:
+        return "合集买断，开放后在这里购买，365 天内可下载 5 次";
+    }
+  };
+
   return (
     <div className="plans-shell">
       <div className="billing-row" role="group" aria-label={t.billingLabel}>
@@ -110,13 +127,13 @@ export function PricingPlans({
                   <CheckoutLink
                     product={plan.id}
                     label={t.planSubscribe}
-                    pendingLabel={t.planComingSoon}
+                    pendingLabel={soonFor(plan.id)}
                   />
                   <div style={{ display: yearly ? undefined : "none" }}>
                     <CheckoutLink
                       product={(plan as { yearId?: string }).yearId ?? plan.id + "-annual"}
                       label={t.planSubscribe}
-                      pendingLabel={t.planComingSoon}
+                      pendingLabel={soonFor((plan as { yearId?: string }).yearId ?? plan.id + "-annual")}
                     />
                   </div>
                 </div>
@@ -124,7 +141,7 @@ export function PricingPlans({
                 <CheckoutLink
                   product={plan.id}
                   label={t.planBuyOnce}
-                  pendingLabel={t.planComingSoon}
+                  pendingLabel={soonFor(plan.id)}
                 />
               )}
             </li>
