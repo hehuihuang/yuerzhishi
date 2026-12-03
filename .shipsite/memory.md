@@ -11,9 +11,10 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-03 · While the site launches free (no domain, no Google sign-in, no payment platform), no page or chrome component may render a checkout control — no data-shipsite-checkout attribute and no /api/pay/checkout link, not even in — why: The build check's free_first_entry_points finding blocked every round on exactly that; a client-side "turn it on when the Worker says ready" component still ships the checkout marker and the fetch to a state that does not exist yet. Paid tiers state "即将开放" ins (from run_7da652e0-3cb)
 
 ## Product decisions
+- 2026-12-03 · Paid tiers today render CheckoutLink's plain note ("订阅这一档 · 即将开放", a <p class="plan-soon" data-plan>) and there is no checkout control anywhere; turning sales on means making it an anchor to /api/pay/checkout?plan=<tier  — why: The failure free_first_entry_points blocks any rendered data-shipsite-checkout while the site launches free; the exact attribute and route names must survive in one place so a later run turns buying on without redesigning the pricing page. (from run_7da652e0-3cb)
 - 2026-12-03 · 首页首屏是「深湖蓝绿（#0F6B62）整屏色场：左侧宋体大标题 + 一句导语 + 贴角照片，右侧一张白卡就是工具；结果在同一张卡内原位展开为『要注意/吃什么/做什么』三段 + 三条区间带（体温红圆点标数值位置）；手机上工具卡必须排在照片之前。」 — why: 访客是孩子刚满月龄那晚在手机上有交代的家长；把照片排在工具前会把工具挤出 390px 首屏，直接违反「手机首屏能看到工具」，而竞品最被诟病的是「不知道填了能得到什么」（T5）。 (from run_f6593454-975-design)
 
 ## Open issues

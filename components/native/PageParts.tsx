@@ -139,26 +139,33 @@ export function FaqList({ items, heading }: { items?: FaqEntry[]; heading: strin
   );
 }
 
-/** A paid tier's call to action leaves for that tier's own checkout. */
+/**
+ * A paid tier's call to action.
+ *
+ * The site launches free first: the reading needs no account and happens on the
+ * visitor's device, and the owner's sign-in and payment platform are not
+ * connected, so nothing is for sale today. A tier therefore states what it will
+ * sell and that it opens later, as a plain note — never a control that looks
+ * clickable and is not. When sign-in and payments are turned on, this becomes
+ * that tier's checkout anchor (the pay checkout route with the tier as its
+ * plan, carrying the checkout and product markers), and every call site picks
+ * it up unchanged.
+ */
 export function CheckoutLink({
   product,
   label,
-  className = "btn btn-primary",
+  pendingLabel = "即将开放",
 }: {
   product: string;
   label: string;
-  className?: string;
+  pendingLabel?: string;
 }) {
-  const id = tierId(product) ?? product;
   return (
-    <a
-      className={className}
-      href={`/api/pay/checkout?plan=${encodeURIComponent(id)}`}
-      data-shipsite-checkout=""
-      data-product={id}
-    >
+    <p className="plan-soon" data-plan={tierId(product) ?? product}>
       {label}
-    </a>
+      {" · "}
+      {pendingLabel}
+    </p>
   );
 }
 
@@ -174,7 +181,6 @@ export function CtaBand({ ctas, quiet = false }: { ctas?: PlainCta[]; quiet?: bo
           return (
             <CheckoutLink
               key={index}
-              className={className}
               product={cta.product ?? ""}
               label={cta.label ?? ""}
             />

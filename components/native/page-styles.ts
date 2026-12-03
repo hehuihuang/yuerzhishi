@@ -18,7 +18,7 @@ export const pageStyles = `
 .billing-btn:hover{color:var(--accent-deep);background:var(--surface)}
 .billing-btn[aria-pressed="true"]{background:var(--surface);color:var(--accent-deep)}
 .billing-btn:focus-visible{outline:3px solid #17786D;outline-offset:2px}
-.plan-grid{list-style:none;margin:var(--sp4) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp3)}
+.plan-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp3)}
 .plan-card{display:flex;flex-direction:column;gap:var(--sp2);background:var(--surface);border-radius:var(--radius-lg);padding:var(--sp4) var(--sp3);border:2px solid transparent}
 .plan-card.is-popular{border-color:var(--accent);background:var(--accent-tint)}
 .plan-name{font-size:var(--fs-h3);line-height:1.4}

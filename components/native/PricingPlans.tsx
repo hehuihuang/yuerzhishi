@@ -108,23 +108,23 @@ export function PricingPlans({
               ) : sub ? (
                 <div className="plan-actions">
                   <CheckoutLink
-                    className="btn btn-primary plan-cta"
                     product={plan.id}
                     label={t.planSubscribe}
+                    pendingLabel={t.planComingSoon}
                   />
                   <div style={{ display: yearly ? undefined : "none" }}>
                     <CheckoutLink
-                      className="btn btn-primary plan-cta"
                       product={(plan as { yearId?: string }).yearId ?? plan.id + "-annual"}
                       label={t.planSubscribe}
+                      pendingLabel={t.planComingSoon}
                     />
                   </div>
                 </div>
               ) : (
                 <CheckoutLink
-                  className="btn btn-primary plan-cta"
                   product={plan.id}
                   label={t.planBuyOnce}
+                  pendingLabel={t.planComingSoon}
                 />
               )}
             </li>

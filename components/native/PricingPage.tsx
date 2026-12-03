@@ -3,7 +3,7 @@ import type { PageContent } from "@/lib/content";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { CheckoutLink, DataTable, FaqList, ItemList, Prose, SectionHead } from "./PageParts";
+import { DataTable, FaqList, ItemList, Prose, SectionHead } from "./PageParts";
 import type { FaqEntry, PlainCta, Section } from "./PageParts";
 import { PricingPlans } from "./PricingPlans";
 
@@ -51,11 +51,9 @@ export function PricingPage({
               </a>
               {secondary ? (
                 (secondary as { product?: string }).product ? (
-                  <CheckoutLink
-                    className="btn btn-secondary"
-                    product={(secondary as { product?: string }).product ?? ""}
-                    label={secondary.label ?? ""}
-                  />
+                  <a className="btn btn-secondary" href="#plans">
+                    {secondary.label}
+                  </a>
                 ) : (
                   <a className="btn btn-secondary" href={secondary.href ?? "/pricing/"}>
                     {secondary.label}

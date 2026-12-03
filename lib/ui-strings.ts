@@ -14,6 +14,7 @@ const zh = {
   primaryCta: "看这个月",
   planSubscribe: "订阅这一档",
   planBuyOnce: "买断这一份",
+  planComingSoon: "即将开放",
   lastUpdatedLabel: "内容最近更新",
   lastUpdatedDate: "2026 年 12 月 3 日",
 
@@ -143,6 +144,7 @@ const en: Strings = {
   primaryCta: "See this month",
   planSubscribe: "Subscribe to this plan",
   planBuyOnce: "Buy this pack once",
+  planComingSoon: "Coming soon",
   lastUpdatedLabel: "Content last updated",
   lastUpdatedDate: "3 December 2026",
 

@@ -45,7 +45,7 @@ export const skinStyles = `
 
 /* ---------- pricing: the plan grid and its one free column ---------- */
 .plan-section{margin-top:var(--sp4)}
-.plans-shell{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--sp3);align-items:start}
+.plans-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp3);align-items:start}
 .plan-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
 .plan-free{font-size:13px;color:#546663}
 

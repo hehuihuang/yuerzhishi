@@ -91,7 +91,7 @@ textarea.input{min-height:150px;line-height:1.6;resize:vertical}
 .billing-btn:hover{color:var(--accent-deep);background:var(--surface)}
 .billing-btn[aria-pressed="true"]{background:var(--surface);color:var(--accent-deep)}
 .billing-btn:focus-visible{outline:3px solid #17786D;outline-offset:2px}
-.plan-grid{list-style:none;margin:var(--sp4) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp3)}
+.plan-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp3)}
 .plan-card{display:flex;flex-direction:column;gap:var(--sp2);background:var(--surface);border-radius:var(--radius-lg);padding:var(--sp4) var(--sp3);border:2px solid transparent}
 .plan-card.is-popular{border-color:var(--accent);background:var(--accent-tint)}
 .plan-name{font-size:var(--fs-h3);line-height:1.4}
@@ -243,7 +243,7 @@ h1,h2,h3{text-wrap:balance}
 
 /* ---------- pricing: the plan grid and its one free column ---------- */
 .plan-section{margin-top:var(--sp4)}
-.plans-shell{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--sp3);align-items:start}
+.plans-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp3);align-items:start}
 .plan-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
 .plan-free{font-size:13px;color:#546663}
 
