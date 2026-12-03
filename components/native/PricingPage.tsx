@@ -51,9 +51,11 @@ export function PricingPage({
               </a>
               {secondary ? (
                 (secondary as { product?: string }).product ? (
-                  <a className="btn btn-secondary" href="#plans">
+                  <p className="plan-soon hero-plan-soon">
                     {secondary.label}
-                  </a>
+                    {" · "}
+                    {t.planComingSoon}
+                  </p>
                 ) : (
                   <a className="btn btn-secondary" href={secondary.href ?? "/pricing/"}>
                     {secondary.label}
