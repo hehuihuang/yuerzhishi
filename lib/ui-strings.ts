@@ -1,54 +1,257 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Words the site's own code writes for a visitor. Page copy lives in
+// content/*.json; everything else (labels, states, errors, chrome) is here.
+const zh = {
+  brandName: "育儿知识",
+  brandTagline: "0–3岁 按月龄看",
+  navLabel: "主导航",
+  homeLink: "回到首页",
+  openMenu: "菜单",
+  menuOpen: "展开菜单",
+  closeMenu: "关闭菜单",
+  skipToContent: "跳到主要内容",
+  footerRights: "© {year} 育儿知识",
+  footerNoteLabel: "关于本站",
+  primaryCta: "看这个月",
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+  optionalMark: "选填",
+  unitCm: "cm",
+  unitKg: "kg",
+  monthsUnit: "个月",
+  resetTool: "重新填一次",
+  privacyLine: "生日只在这个浏览器里算月龄，不上传、不保存。",
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+  homeToolTitle: "这个月要注意什么、吃什么、做什么",
+  homeToolLede: "填生日和性别，当场算出月龄和这个月的三段建议。",
+  birthdayLabel: "宝宝生日",
+  birthdayPlaceholder: "2025-06-01",
+  birthdayHint: "按公历填，例如 2025-06-01。",
+  sexLabel: "性别",
+  sexPlaceholder: "请选择",
+  sexBoy: "男孩",
+  sexGirl: "女孩",
+  heightLabel: "身长 / 身高",
+  weightLabel: "体重",
+  headLabel: "头围",
+  measureHint: "这三项选填，填了就在下面标出位置。",
+  homeRun: "看这个月要注意什么",
+  homeRunNotReady: "先填生日和性别",
+  errorBirthday: "生日请按 2025-06-01 这样填，日子要在今天之前。",
+  errorFuture: "生日还在将来，请再检查一下。",
+  errorTooOld: "这个页面只覆盖 0–36 个月，请填 3 岁以内宝宝的生日。",
+  errorSex: "请选男孩或女孩。",
+  errorValue: "这个数字看起来不对，请重新填。",
+  errorRange: "这个数字超出常见范围，请确认单位是 cm 或 kg。",
+  ageLine: "{months} 个月",
+  ageDays: "共 {days} 天",
+  stageLabel: "发育阶段",
+  noteHeading: "要注意",
+  eatHeading: "吃什么",
+  doHeading: "做什么",
+  bandHeading: "这个月龄的参考区间",
+  bandLow: "第3百分位",
+  bandMid: "第50百分位",
+  bandHigh: "第97百分位",
+  bandPercentile: "约第 {p} 百分位",
+  bandNotEntered: "没填",
+  bandCaption: "色条是第 3–97 百分位的参考区间，竖线是中位数，红点是宝宝这一次的数值。来源：世界卫生组织 2006 年儿童生长标准。",
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+  growthToolTitle: "宝宝身高体重对照",
+  growthToolLede: "选性别和整月龄，填身长、体重、头围里的一项或几项，看落在参考区间的哪里。",
+  monthLabel: "月龄",
+  monthPlaceholder: "8",
+  monthHint: "按整月填，0–36。",
+  growthRun: "看落在参考区间哪里",
+  growthRunNotReady: "先选性别、填月龄",
+  growthNeedMeasure: "身长、体重、头围至少填一项。",
+  growthHeading: "{month} 个月{sex}的参考区间",
+  growthRange: "参考区间 {low}–{high} {unit}",
+  growthConclusionLow: "低于第 3 百分位。把最近的测量和喂养情况告诉儿科医生，由医生判断，不用自己下结论。",
+  growthConclusionIn: "落在第 3–97 百分位的参考区间内。看下一次的趋势比看这一个点更有用。",
+  growthConclusionHigh: "高于第 97 百分位。下次体检时请医生一起看生长曲线，不用自己下结论。",
+  growthNote: "一次测量只是快照。同一台秤、同一个姿势量，前后两次才比得出来。",
+  growthCoverage: "这个页面覆盖 0–36 个月：{month} 个月按 36 个月的参考区间显示，仅供对照。",
+  errorMonth: "月龄请填 0 到 36 的整数。",
+
+  faqHeading: "常见问题",
+  tocHeading: "本页内容",
+  heroNote: "填生日和性别，当场看到月龄和这个月要做什么。",
+  heroFigureAlt: "新生儿的小脚从粉色包被里露出来",
+  heroFigureCaption: "刚量到的身长和体重，填进工具就有参考区间。",
+  figRecordAlt: "摊开的手写记录本，旁边放着一支笔，桌面是深绿木纹",
+  figRecordCaption: "每次量完写下日期和数字，下一次翻回来就知道长得快还是慢。",
+  figStagesAlt: "宝宝在浅色地垫上撑起身子抬头，旁边是一只矮玩具",
+  figStagesCaption: "每个阶段的动作不一样：先抬头、再翻身、再坐起来。",
+  figVisitAlt: "夜里床边的一盏小灯和叠好的布书",
+  figVisitCaption: "夜里最容易出事，睡前把这些地方看一遍。",
+  figTapeAlt: "一条软尺卷在旧木桌上，旁边是几件缝补用的小物",
+  figTapeCaption: "软尺量出来的数字，才是对照表能用的数字。",
+  moreReading: "接着看",
+
+  planFree: "免费版",
+  planMonthly: "按月",
+  planYearly: "按年",
+  perMonth: "/ 月",
+  billedYearly: "按年 {price} 计费",
+  savePercent: "省 {p}%",
+  checkout: "去结账",
+  checkoutPending: "正在打开结账…",
+  pricingPaused: "在线付款暂时没开通。想先订阅，可以在联系页留言，我们回信里说怎么付。",
+  priceOneTime: "一次付清",
+
+  contactEmail: "你的邮箱",
+  contactMessage: "想说的话",
+  contactSubmit: "发送留言",
+  contactSending: "正在发送…",
+  contactOk: "已经收到，我们会回到你填的邮箱。",
+  contactError: "没有发出去。请稍后再试，或直接发邮件给我们。",
+  contactRequired: "邮箱和留言都要填。",
+  contactEmailInvalid: "邮箱格式看起来不对，请再检查一下。",
+
+  copyLink: "复制链接",
+  copied: "已复制",
+  billingLabel: "计费周期",
+  billingMonthly: "按月",
+  billingYearly: "按年",
+  monthlyUnit: "/月",
+  yearlyBilled: "按年收取 {amount}",
+  saveLabel: "省 {percent}%",
+  subscribePlan: "开通{plan}",
+  planPopular: "最受欢迎",
+  planFreePrice: "免费",
+  oneTimeLabel: "一次买断",
+  contactEmailPlaceholder: "you@example.com",
+  contactMessagePlaceholder: "写在这一档下面就行，越具体越好",
+} ;
+
+export type Strings = typeof zh;
+
+const en: Strings = {
+  brandName: "Baby Month Guide",
+  brandTagline: "0–3 years, month by month",
+  navLabel: "Main navigation",
+  homeLink: "Back to home",
+  openMenu: "Menu",
+  menuOpen: "Open menu",
+  closeMenu: "Close menu",
+  skipToContent: "Skip to content",
+  footerRights: "© {year} Baby Month Guide",
+  footerNoteLabel: "About this site",
+  primaryCta: "See this month",
+
+  optionalMark: "optional",
+  unitCm: "cm",
+  unitKg: "kg",
+  monthsUnit: "months",
+  resetTool: "Start over",
+  privacyLine: "The birthday is used in this browser only. Nothing is uploaded or stored.",
+
+  homeToolTitle: "What to watch, eat and do this month",
+  homeToolLede: "Enter the birthday and sex to get the month age and this month's guidance.",
+  birthdayLabel: "Birthday",
+  birthdayPlaceholder: "2025-06-01",
+  birthdayHint: "Calendar date, for example 2025-06-01.",
+  sexLabel: "Sex",
+  sexPlaceholder: "Choose",
+  sexBoy: "Boy",
+  sexGirl: "Girl",
+  heightLabel: "Length / height",
+  weightLabel: "Weight",
+  headLabel: "Head circumference",
+  measureHint: "Optional: fill any of these to see where they sit.",
+  homeRun: "Show this month's guidance",
+  homeRunNotReady: "Add birthday and sex first",
+  errorBirthday: "Use a date like 2025-06-01, earlier than today.",
+  errorFuture: "That birthday is in the future.",
+  errorTooOld: "This page covers 0–36 months only. Use a birthday under 3 years.",
+  errorSex: "Choose boy or girl.",
+  errorValue: "That number does not look right.",
+  errorRange: "That value is outside the usual range. Check the unit is cm or kg.",
+  ageLine: "{months} months",
+  ageDays: "{days} days old",
+  stageLabel: "Stage",
+  noteHeading: "Watch for",
+  eatHeading: "What to eat",
+  doHeading: "What to do",
+  bandHeading: "Reference range for this month",
+  bandLow: "3rd percentile",
+  bandMid: "50th percentile",
+  bandHigh: "97th percentile",
+  bandPercentile: "about the {p}th percentile",
+  bandNotEntered: "not entered",
+  bandCaption: "The bar is the 3rd–97th percentile range, the line is the median, the dot is this measurement. Source: WHO Child Growth Standards 2006.",
+
+  growthToolTitle: "Height and weight against the reference",
+  growthToolLede: "Choose sex and completed months, then enter length, weight or head circumference to see where it sits.",
+  monthLabel: "Month age",
+  monthPlaceholder: "8",
+  monthHint: "Whole months, 0–36.",
+  growthRun: "Show where it sits",
+  growthRunNotReady: "Choose sex and month first",
+  growthNeedMeasure: "Enter at least one of length, weight or head.",
+  growthHeading: "Reference for a {sex} at {month} months",
+  growthRange: "Reference range {low}–{high} {unit}",
+  growthConclusionLow: "Below the 3rd percentile. Show the measurement and feeding to your paediatrician rather than deciding alone.",
+  growthConclusionIn: "Inside the 3rd–97th percentile range. The next measurement tells you more than this one.",
+  growthConclusionHigh: "Above the 97th percentile. Ask the doctor to read the curve with you at the next check-up.",
+  growthNote: "One measurement is a snapshot. Same scale, same position, two points make a trend.",
+  growthCoverage: "This page covers 0–36 months: {month} months is shown with the 36-month range, for comparison only.",
+  errorMonth: "Enter a whole number of months from 0 to 36.",
+
+  faqHeading: "Questions",
+  tocHeading: "On this page",
+  heroNote: "Enter the birthday and sex to see the month and what it asks of you.",
+  heroFigureAlt: "A newborn's foot poking out of a pink swaddle blanket",
+  heroFigureCaption: "The length and weight you just measured go straight into the reference ranges.",
+  figRecordAlt: "An open handwritten notebook beside a pen on a dark green wooden table",
+  figRecordCaption: "Write the date and the number each time; next visit you can see the pace.",
+  figStagesAlt: "A baby propped up on a light play mat, head lifted, a low toy nearby",
+  figStagesCaption: "Each stage has its own move: head up, then roll over, then sit.",
+  figVisitAlt: "A small night light and a stack of cloth books beside a bed at night",
+  figVisitCaption: "Most accidents happen at night, so run through the room before sleep.",
+  figTapeAlt: "A soft measuring tape coiled on a worn wooden table with sewing notions",
+  figTapeCaption: "Only a number off the tape can be checked against the ranges.",
+  moreReading: "Read next",
+
+  planFree: "Free",
+  planMonthly: "Monthly",
+  planYearly: "Yearly",
+  perMonth: "/ month",
+  billedYearly: "billed {price} a year",
+  savePercent: "save {p}%",
+  checkout: "Checkout",
+  checkoutPending: "Opening checkout…",
+  pricingPaused: "Online payment is not open yet. Leave a message on the contact page and we will reply with how to pay.",
+  priceOneTime: "one-off",
+
+  contactEmail: "Your email",
+  contactMessage: "Your message",
+  contactSubmit: "Send",
+  contactSending: "Sending…",
+  contactOk: "Got it. We will reply to the address you gave.",
+  contactError: "It did not send. Try again, or email us directly.",
+  contactRequired: "Email and message are both needed.",
+  contactEmailInvalid: "That email address does not look right.",
+
+  copyLink: "Copy link",
+  copied: "Copied",
+  billingLabel: "Billing period",
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
+  monthlyUnit: "/mo",
+  yearlyBilled: "Billed {amount} a year",
+  saveLabel: "Save {percent}%",
+  subscribePlan: "Subscribe: {plan}",
+  planPopular: "Most popular",
+  planFreePrice: "Free",
+  oneTimeLabel: "One-time",
+  contactEmailPlaceholder: "you@example.com",
+  contactMessagePlaceholder: "Write as much or as little as you like",
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
+const TABLES: Record<string, Strings> = { zh, "zh-cn": zh, en, "en-us": en };
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+export function uiStringsFor(language?: string): Strings {
+  const key = (language || "zh").toLowerCase();
+  if (TABLES[key]) return TABLES[key];
+  return key.startsWith("zh") ? zh : en;
 }

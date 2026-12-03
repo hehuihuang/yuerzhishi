@@ -1,0 +1,82 @@
+{
+  "currency": "USD",
+  "billingDefault": "monthly",
+  "tiers": [
+    {
+      "id": "free",
+      "name": "免费版",
+      "nameEn": "Free",
+      "price": 0,
+      "period": "month",
+      "quota": "每月 3 份清单，1 个宝宝",
+      "benefits": [
+        "按月龄看要注意什么、吃什么、做什么",
+        "身高体重落在参考区间哪里",
+        "清单在浏览器里直接看，不用登录"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "家庭版（按月）",
+      "nameEn": "Family monthly",
+      "price": 2.9,
+      "period": "month",
+      "quota": "每月 10 份清单，1 个宝宝",
+      "benefits": [
+        "孩子一进新月龄，当天收到这个月的三件事",
+        "可打印清单，贴在冰箱上",
+        "阅读页面不再出现赞助位"
+      ]
+    },
+    {
+      "id": "pro-annual",
+      "name": "家庭版（按年）",
+      "nameEn": "Family yearly",
+      "price": 29,
+      "period": "year",
+      "quota": "每月 10 份清单，1 个宝宝",
+      "benefits": [
+        "同上，一次付一年，折合每月 $2.42",
+        "免去每月续费"
+      ]
+    },
+    {
+      "id": "family",
+      "name": "多宝版（按月）",
+      "nameEn": "Multi-child monthly",
+      "price": 5.9,
+      "period": "month",
+      "quota": "每月 20 份清单，最多 3 个宝宝",
+      "benefits": [
+        "每个宝宝各一份清单，按各自月龄",
+        "37 个月清单随时重打",
+        "每月可重新生成 2 份合集 PDF"
+      ]
+    },
+    {
+      "id": "family-annual",
+      "name": "多宝版（按年）",
+      "nameEn": "Multi-child yearly",
+      "price": 59,
+      "period": "year",
+      "quota": "每月 20 份清单，最多 3 个宝宝",
+      "benefits": [
+        "同上，一次付一年，折合每月 $4.92",
+        "免去每月续费"
+      ]
+    },
+    {
+      "id": "pack",
+      "name": "36 个月合集买断",
+      "nameEn": "All 36 months, one payment",
+      "price": 12,
+      "period": "once",
+      "quota": "37 份清单，一次买断",
+      "benefits": [
+        "36 个月的清单一次排好、一次打印",
+        "不用每个月自己回来存",
+        "一次性付款，不再续费"
+      ]
+    }
+  ]
+}

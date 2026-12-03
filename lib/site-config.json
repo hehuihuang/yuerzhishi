@@ -1224,7 +1224,8 @@
   }
 ],
   "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["访客选定宝宝生日与性别后，在浏览器内用日期差算出 0–36 个月的月龄，同屏显示该月龄的「要注意」「吃什么」「做什么」三段条目和一张该性别该月龄的参考区间图（身高、体重、头围的区间上下限），并把已填的数值标在区间上的位置，全程无上传、无服务端请求。","访客选定性别与月龄并至少填身高、体重、头围中的一项时，在浏览器内从内置的公开生长标准表取出该性别该月龄的参考区间，返回区间上下限、所填数值在区间中的位置与一句结论，并对超出 0–36 个月覆盖范围的输入给出覆盖说明而不是报错。"],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
+  "requiresBilling": true,
   "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "c1174bc1c160039e404277e01891dd4a325123f4fccaa66cc0a02b30ad514c9e",

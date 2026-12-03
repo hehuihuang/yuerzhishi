@@ -1,3 +1,4 @@
+import { handleApiRequest } from "./backend/api.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -112,6 +113,8 @@ export function cacheControlFor(pathname, status) {
 
 export default {
   async fetch(request, env) {
+    const apiResponse = await handleApiRequest(request, env);
+    if (apiResponse) return apiResponse;
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const response = await env.ASSETS.fetch(request);
@@ -131,7 +134,11 @@ export default {
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
-    else headers.delete("X-Frame-Options");
+    else {
+      headers.delete("X-Frame-Options");
+      // A preview host keeps every page out of search, HTML and redirects alike.
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);

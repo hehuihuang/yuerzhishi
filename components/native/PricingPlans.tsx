@@ -1,0 +1,124 @@
+"use client";
+
+import { InlineText } from "./RichText";
+import { useState } from "react";
+import { uiStringsFor } from "@/lib/ui-strings";
+import {
+  DEFAULT_BILLING,
+  monthlyEquivalent,
+  PLANS,
+  yearlySave,
+  type Billing,
+} from "@/lib/plans";
+
+type PlanItem = { title: string; body?: string };
+
+/**
+ * The four plan cards and the billing switch above them. The figure a card
+ * shows large is what the buyer pays today: the monthly amount, or the yearly
+ * plan's monthly equivalent with the sum charged and the saving beside it.
+ */
+export function PricingPlans({
+  items,
+  language,
+  freeCta,
+}: {
+  items: PlanItem[];
+  language: string;
+  freeCta: string;
+}) {
+  const t = uiStringsFor(language);
+  const [billing, setBilling] = useState<Billing>(DEFAULT_BILLING);
+  const yearly = billing === "year";
+
+  return (
+    <div className="plans-shell">
+      <div className="billing-row" role="group" aria-label={t.billingLabel}>
+        <button
+          type="button"
+          className="billing-btn"
+          aria-pressed={!yearly}
+          onClick={() => setBilling("month")}
+        >
+          {t.billingMonthly}
+        </button>
+        <button
+          type="button"
+          className="billing-btn"
+          aria-pressed={yearly}
+          onClick={() => setBilling("year")}
+        >
+          {t.billingYearly}
+        </button>
+      </div>
+
+      <ul className="plan-grid">
+        {PLANS.map((plan, i) => {
+          const item = items[i] ?? { title: "" };
+          const sub = plan.kind === "sub";
+          const showYear = yearly && sub;
+          const amount = sub
+            ? showYear
+              ? monthlyEquivalent(plan.yearly ?? 0)
+              : (plan.monthly ?? 0)
+            : (plan.oneTime ?? 0);
+          const tier = showYear ? (plan.yearId ?? plan.id) : plan.id;
+
+          return (
+            <li
+              key={plan.id}
+              className={"plan-card" + (plan.popular ? " is-popular" : "")}
+              data-plan={plan.id}
+            >
+              <h3 className="plan-name">{item.title}</h3>
+
+              <div className="plan-price-row">
+                <p className="plan-price">
+                  {plan.kind === "free" ? (
+                    <span className="plan-free">{t.planFreePrice}</span>
+                  ) : (
+                    <>
+                      <span className="plan-amount">${amount.toFixed(2)}</span>
+                      <span className="plan-per">
+                        {sub ? t.monthlyUnit : t.oneTimeLabel}
+                      </span>
+                    </>
+                  )}
+                </p>
+                {plan.popular ? <span className="plan-badge">{t.planPopular}</span> : null}
+              </div>
+
+              {showYear && sub ? (
+                <p className="plan-note">
+                  {t.yearlyBilled.replace("{amount}", "$" + String(plan.yearly))}
+                  {"，"}
+                  {t.saveLabel.replace(
+                    "{percent}",
+                    String(yearlySave(plan.monthly ?? 0, plan.yearly ?? 0)),
+                  )}
+                </p>
+              ) : null}
+
+              {item.body ? <p className="plan-body"><InlineText text={item.body} /></p> : null}
+
+              {plan.kind === "free" ? (
+                <a className="btn btn-secondary plan-cta" href="/">
+                  {freeCta}
+                </a>
+              ) : (
+                <a
+                  className="btn btn-primary plan-cta"
+                  href={"/api/pay/checkout?plan=" + tier}
+                  data-shipsite-checkout
+                  data-product={tier}
+                >
+                  {t.subscribePlan.replace("{plan}", item.title)}
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}

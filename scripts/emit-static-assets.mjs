@@ -107,7 +107,19 @@ async function readText(path) {
 /** The texts to serve as files: [name, extension, text]. */
 export async function collectStaticAssets(root = ".") {
   const assets = [];
-  const recipeStyles = exportedStringLiteral(await readText(join(root, "components", "native", "recipe-styles.ts")), "recipeStyles");
+  const parts = [];
+  for (const [file, name] of [
+    ["recipe-styles.ts", "recipeStyles"],
+    ["tool-styles.ts", "toolStyles"],
+    ["page-styles.ts", "pageStyles"],
+    ["fix-styles.ts", "fixStyles"],
+    ["skin-styles.ts", "skinStyles"],
+  ]) {
+    const text = exportedStringLiteral(await readText(join(root, "components", "native", file)), name);
+    if (text) parts.push(text);
+    else console.log("emit-static-assets: missing " + name + " in " + file);
+  }
+  const recipeStyles = parts.join("\n");
   if (recipeStyles && !hasRelativeCssUrl(recipeStyles)) assets.push(["recipe", "css", recipeStyles]);
   return assets;
 }
