@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { tierId } from "@/lib/plans";
 import { InlineText } from "./RichText";
 
 // The shapes the approved copy uses. Sections are rendered from
@@ -139,13 +140,22 @@ export function FaqList({ items, heading }: { items?: FaqEntry[]; heading: strin
 }
 
 /** A paid tier's call to action leaves for that tier's own checkout. */
-export function CheckoutLink({ product, label }: { product: string; label: string }) {
+export function CheckoutLink({
+  product,
+  label,
+  className = "btn btn-primary",
+}: {
+  product: string;
+  label: string;
+  className?: string;
+}) {
+  const id = tierId(product) ?? product;
   return (
     <a
-      className="btn btn-primary plan-cta"
-      href={`/api/pay/checkout?plan=${encodeURIComponent(product)}`}
+      className={className}
+      href={`/api/pay/checkout?plan=${encodeURIComponent(id)}`}
       data-shipsite-checkout=""
-      data-product={product}
+      data-product={id}
     >
       {label}
     </a>
@@ -162,15 +172,12 @@ export function CtaBand({ ctas, quiet = false }: { ctas?: PlainCta[]; quiet?: bo
         const className = primary ? "btn btn-primary" : "btn btn-quiet";
         if (cta.product) {
           return (
-            <a
+            <CheckoutLink
               key={index}
               className={className}
-              href={`/api/pay/checkout?plan=${encodeURIComponent(cta.product)}`}
-              data-shipsite-checkout=""
-              data-product={cta.product}
-            >
-              {cta.label}
-            </a>
+              product={cta.product ?? ""}
+              label={cta.label ?? ""}
+            />
           );
         }
         const href = cta.href ?? "/";

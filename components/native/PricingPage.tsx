@@ -3,10 +3,9 @@ import type { PageContent } from "@/lib/content";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { DataTable, FaqList, ItemList, Prose, SectionHead } from "./PageParts";
+import { CheckoutLink, DataTable, FaqList, ItemList, Prose, SectionHead } from "./PageParts";
 import type { FaqEntry, PlainCta, Section } from "./PageParts";
 import { PricingPlans } from "./PricingPlans";
-import { tierId } from "@/lib/plans";
 
 /**
  * The pricing page: what the free reading gives, the four plans side by side
@@ -51,14 +50,17 @@ export function PricingPage({
                 {primary?.label ?? t.homeLink}
               </a>
               {secondary ? (
-                <a
-                  className="btn btn-secondary"
-                  href={"/api/pay/checkout?plan=" + (tierId(secondary.product) ?? "pro")}
-                  data-shipsite-checkout
-                  data-product={tierId(secondary.product) ?? "pro"}
-                >
-                  {secondary.label}
-                </a>
+                (secondary as { product?: string }).product ? (
+                  <CheckoutLink
+                    className="btn btn-secondary"
+                    product={(secondary as { product?: string }).product ?? ""}
+                    label={secondary.label ?? ""}
+                  />
+                ) : (
+                  <a className="btn btn-secondary" href={secondary.href ?? "/pricing/"}>
+                    {secondary.label}
+                  </a>
+                )
               ) : null}
             </div>
           </div>

@@ -82,4 +82,9 @@ export const pageStyles = `
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:.001ms !important;animation-duration:.001ms !important}
 }
+
+.section-tint .section-figure{margin:var(--sp3) 0 0}
+.footer-updated{margin:10px 0 0;font-size:13px;color:var(--footer-ink-soft)}
+.footer-updated time{font-variant-numeric:tabular-nums}
+.plan-soon{margin:14px 0 0;font-size:14px;color:var(--ink-soft);background:var(--surface);border-radius:10px;padding:10px 12px;text-align:center}
 `;

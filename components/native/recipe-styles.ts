@@ -143,7 +143,7 @@ strong{font-weight:700}
 
 /* ---- page sections ---- */
 .section{padding-block:var(--sp5)}
-.section-tint{background:var(--surface)}
+.section-tint{background:var(--surface);padding:clamp(20px,3vw,36px);border-radius:18px}
 .lede-band{padding-block:var(--sp5) 0}
 .lede-text{max-width:var(--measure);font-size:18px;line-height:1.9;color:var(--ink-soft);margin:0}
 .section-split{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
@@ -275,6 +275,10 @@ table.data td:first-child,table.data th:first-child{font-weight:600;color:var(--
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
+.section-tint .section-figure{margin:var(--sp3) 0 0}
+.footer-updated{margin:10px 0 0;font-size:13px;color:var(--footer-ink-soft)}
+.footer-updated time{font-variant-numeric:tabular-nums}
+.plan-soon{margin:14px 0 0;font-size:14px;color:var(--ink-soft);background:var(--surface);border-radius:10px;padding:10px 12px;text-align:center}
 `;
 
 import { skinStyles } from "./skin-styles";

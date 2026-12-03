@@ -1,6 +1,7 @@
 "use client";
 
 import { InlineText } from "./RichText";
+import { CheckoutLink } from "./PageParts";
 import { useState } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 import {
@@ -62,7 +63,6 @@ export function PricingPlans({
               ? monthlyEquivalent(plan.yearly ?? 0)
               : (plan.monthly ?? 0)
             : (plan.oneTime ?? 0);
-          const tier = showYear ? (plan.yearId ?? plan.id) : plan.id;
 
           return (
             <li
@@ -105,15 +105,27 @@ export function PricingPlans({
                 <a className="btn btn-secondary plan-cta" href="/">
                   {freeCta}
                 </a>
+              ) : sub ? (
+                <div className="plan-actions">
+                  <CheckoutLink
+                    className="btn btn-primary plan-cta"
+                    product={plan.id}
+                    label={t.planSubscribe}
+                  />
+                  <div style={{ display: yearly ? undefined : "none" }}>
+                    <CheckoutLink
+                      className="btn btn-primary plan-cta"
+                      product={(plan as { yearId?: string }).yearId ?? plan.id + "-annual"}
+                      label={t.planSubscribe}
+                    />
+                  </div>
+                </div>
               ) : (
-                <a
+                <CheckoutLink
                   className="btn btn-primary plan-cta"
-                  href={"/api/pay/checkout?plan=" + tier}
-                  data-shipsite-checkout
-                  data-product={tier}
-                >
-                  {t.subscribePlan.replace("{plan}", item.title)}
-                </a>
+                  product={plan.id}
+                  label={t.planBuyOnce}
+                />
               )}
             </li>
           );

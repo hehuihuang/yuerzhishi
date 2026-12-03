@@ -46,7 +46,6 @@ export function yearlySave(monthly: number, yearly: number): number {
 const TIER_ALIAS: Record<string, string> = {
   "family-monthly": "pro",
   "family-yearly": "pro-annual",
-  "family-annual": "pro-annual",
   "multi-monthly": "family",
   "multi-yearly": "family-annual",
   "multi-annual": "family-annual",

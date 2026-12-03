@@ -12,6 +12,10 @@ const zh = {
   footerRights: "© {year} 育儿知识",
   footerNoteLabel: "关于本站",
   primaryCta: "看这个月",
+  planSubscribe: "订阅这一档",
+  planBuyOnce: "买断这一份",
+  lastUpdatedLabel: "内容最近更新",
+  lastUpdatedDate: "2026 年 12 月 3 日",
 
   optionalMark: "选填",
   unitCm: "cm",
@@ -137,6 +141,10 @@ const en: Strings = {
   footerRights: "© {year} Baby Month Guide",
   footerNoteLabel: "About this site",
   primaryCta: "See this month",
+  planSubscribe: "Subscribe to this plan",
+  planBuyOnce: "Buy this pack once",
+  lastUpdatedLabel: "Content last updated",
+  lastUpdatedDate: "3 December 2026",
 
   optionalMark: "optional",
   unitCm: "cm",

@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { CONTENT_LAST_UPDATED } from "@/lib/content-meta";
 
 type NavLink = { label: string; href: string };
 type FooterGroup = { title: string; links: NavLink[] };
@@ -22,14 +26,44 @@ const FALLBACK_NAV: NavLink[] = [
   { label: "联系我们", href: "/contact/" },
 ];
 
+const FALLBACK_FOOTER_GROUPS: FooterGroup[] = [
+  {
+    title: "工具",
+    links: [
+      { label: "当月指引", href: "/" },
+      { label: "身高体重对照", href: "/shengao-tizhong/" },
+    ],
+  },
+  {
+    title: "关于",
+    links: [
+      { label: "价格", href: "/pricing/" },
+      { label: "联系我们", href: "/contact/" },
+    ],
+  },
+  {
+    title: "条款",
+    links: [
+      { label: "隐私政策", href: "/privacy/" },
+      { label: "使用条款", href: "/terms/" },
+    ],
+  },
+];
+
+function isCurrent(currentPath: string, href: string) {
+  if (!currentPath) return false;
+  if (href === "/") return currentPath === "/";
+  return currentPath === href || currentPath.startsWith(href);
+}
+
 function Mark({ src }: { src?: string | null }) {
   return (
     <span className="brand-mark" aria-hidden="true">
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" width={30} height={30} />
+        <img className="brand-logo" src={src} alt="" width={30} height={30} />
       ) : (
-        <svg viewBox="0 0 30 30" width="30" height="30" role="presentation">
+        <svg viewBox="0 0 30 30" width={30} height={30} role="presentation">
           <circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" strokeWidth="1.6" />
           <path d="M15 6.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" opacity="0.9" />
           <circle cx="19.5" cy="11" r="1.6" fill="currentColor" />
@@ -39,18 +73,23 @@ function Mark({ src }: { src?: string | null }) {
   );
 }
 
-export function SiteHeader({ config, current }: { config?: SiteChromeConfig; current?: string }) {
-  const t = uiStringsFor(config?.language ?? "zh-CN");
-  const nav = config?.nav?.length ? config.nav : FALLBACK_NAV;
-  const logo = config?.brandLogo ?? null;
-  const brand = config?.brandName ?? t.brandName;
-  const currentPath = current ?? "";
+export function SiteHeader({ config = {}, current }: { config?: SiteChromeConfig; current?: string }) {
+  const pathname = usePathname();
+  const t = uiStringsFor(config.language ?? "zh-CN");
+  const nav = config.nav?.length ? config.nav : FALLBACK_NAV;
+  const brand = config.brandName ?? t.brandName;
+  const currentPath = current ?? pathname ?? "";
 
   return (
     <header className="site-header">
       <div className="wrap head-inner">
         <Link className="brand" href="/" aria-label={t.homeLink}>
-          <Mark src={logo} />
+          {config.brandLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="brand-logo" src={config.brandLogo} alt="" width={30} height={30} />
+          ) : (
+            <Mark />
+          )}
           <span className="brand-text">
             <span className="brand-name">{brand}</span>
             <span className="brand-tag">{t.brandTagline}</span>
@@ -63,7 +102,7 @@ export function SiteHeader({ config, current }: { config?: SiteChromeConfig; cur
               key={item.href}
               href={item.href}
               className="nav-link"
-              aria-current={currentPath === item.href || (item.href !== "/" && currentPath.startsWith(item.href)) ? "page" : undefined}
+              aria-current={isCurrent(currentPath, item.href) ? "page" : undefined}
             >
               {item.label}
             </Link>
@@ -84,7 +123,11 @@ export function SiteHeader({ config, current }: { config?: SiteChromeConfig; cur
           </summary>
           <div className="phone-menu-panel">
             {nav.map((item) => (
-              <Link key={item.href} href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isCurrent(currentPath, item.href) ? "page" : undefined}
+              >
                 {item.label}
               </Link>
             ))}
@@ -98,39 +141,17 @@ export function SiteHeader({ config, current }: { config?: SiteChromeConfig; cur
   );
 }
 
-export function SiteFooter({ config }: { config?: SiteChromeConfig }) {
-  const t = uiStringsFor(config?.language ?? "zh-CN");
-  const groups = config?.footerGroups ?? [
-    {
-      title: "工具",
-      links: [
-        { label: "当月指引", href: "/" },
-        { label: "身高体重对照", href: "/shengao-tizhong/" },
-      ],
-    },
-    {
-      title: "关于",
-      links: [
-        { label: "价格", href: "/pricing/" },
-        { label: "联系我们", href: "/contact/" },
-      ],
-    },
-    {
-      title: "条款",
-      links: [
-        { label: "隐私政策", href: "/privacy/" },
-        { label: "使用条款", href: "/terms/" },
-      ],
-    },
-  ];
-  const brand = config?.brandName ?? t.brandName;
+export function SiteFooter({ config = {} }: { config?: SiteChromeConfig }) {
+  const t = uiStringsFor(config.language ?? "zh-CN");
+  const groups: FooterGroup[] = config.footerGroups?.length ? config.footerGroups : FALLBACK_FOOTER_GROUPS;
+  const brand = config.brandName ?? t.brandName;
 
   return (
     <footer className="site-footer">
       <div className="wrap foot-grid">
         <div className="foot-brand">
           <p className="foot-name">{brand}</p>
-          <p className="foot-note">{config?.footerNote}</p>
+          <p className="foot-note">{config.footerNote}</p>
         </div>
         {groups.map((group) => (
           <nav className="foot-group" key={group.title} aria-label={group.title}>
@@ -144,6 +165,7 @@ export function SiteFooter({ config }: { config?: SiteChromeConfig }) {
             </ul>
           </nav>
         ))}
+        <p className="footer-updated"><span>{t.lastUpdatedLabel}</span>{" "}<time dateTime={CONTENT_LAST_UPDATED}>{t.lastUpdatedDate}</time></p>
       </div>
     </footer>
   );

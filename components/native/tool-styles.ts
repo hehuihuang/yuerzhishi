@@ -71,4 +71,9 @@ textarea.input{min-height:150px;line-height:1.6;resize:vertical}
   .hero-lede{margin:0;max-width:none}
   .hero-figure{margin:16px 0 0}
 }
+
+.section-tint .section-figure{margin:var(--sp3) 0 0}
+.footer-updated{margin:10px 0 0;font-size:13px;color:var(--footer-ink-soft)}
+.footer-updated time{font-variant-numeric:tabular-nums}
+.plan-soon{margin:14px 0 0;font-size:14px;color:var(--ink-soft);background:var(--surface);border-radius:10px;padding:10px 12px;text-align:center}
 `;
