@@ -12,10 +12,7 @@
     {
       "label": "订阅家庭版（按月）",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "family-monthly",
-      "provider": "stripe"
+      "primary": false
     }
   ],
   "sections": [

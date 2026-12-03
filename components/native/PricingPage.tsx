@@ -10,6 +10,13 @@ import { PricingPlans } from "./PricingPlans";
 /**
  * The pricing page: what the free reading gives, the four plans side by side
  * with the billing switch, one comparison table, then the questions buyers ask.
+ *
+ * The site launches free first: the owner's sign-in and payment platform are
+ * not connected, so no plan is for sale yet. Each plan states its price and
+ * that it opens later, and the hero's plan call to action — which has no
+ * destination of its own today — states the same instead of acting as a
+ * button. The markup a selling site puts on that call to action is in
+ * .shipsite/plan/owner-accounts.md.
  */
 export function PricingPage({
   route,
@@ -50,16 +57,16 @@ export function PricingPage({
                 {primary?.label ?? t.homeLink}
               </a>
               {secondary ? (
-                (secondary as { product?: string }).product ? (
+                secondary.href && secondary.href !== route.path ? (
+                  <a className="btn btn-secondary" href={secondary.href}>
+                    {secondary.label}
+                  </a>
+                ) : (
                   <p className="plan-soon hero-plan-soon">
                     {secondary.label}
                     {" · "}
                     {t.planComingSoon}
                   </p>
-                ) : (
-                  <a className="btn btn-secondary" href={secondary.href ?? "/pricing/"}>
-                    {secondary.label}
-                  </a>
                 )
               ) : null}
             </div>

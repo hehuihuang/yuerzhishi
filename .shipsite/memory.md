@@ -21,4 +21,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-03 · The free_first_entry_points scan reads the page's approved copy, not only the rendered DOM: a CTA object with action "checkout" / product / provider in content/*.json keeps the finding alive even when the page renders it — why: Two build checks kept failing on it after dist/ held zero data-shipsite-checkout attributes and zero checkout links; content/pricing.json's secondary CTA was the last checkout declaration in the tree. (from run_7da652e0-3cb)
