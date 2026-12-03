@@ -39,11 +39,11 @@ export function PricingPlans({
       case "pro":
         return "家庭版按月，开放后在这里开通，现在免费版照常读";
       case "pro-annual":
-        return "家庭版按年，开放后在这里开通，比按月省两个月";
+        return "家庭版按年，开放后在这里开通：一年 $29，不用每月回来续一次";
       case "family":
         return "多宝版按月，开放后在这里开通，3 个宝宝各一份清单";
       case "family-annual":
-        return "多宝版按年，开放后在这里开通，比按月省两个月";
+        return "多宝版按年，开放后在这里开通：一年 $59，宝宝加到 3 个也不加价";
       default:
         return "合集买断，开放后在这里购买，365 天内可下载 5 次";
     }
