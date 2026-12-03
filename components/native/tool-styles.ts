@@ -149,7 +149,7 @@ textarea.input{min-height:150px;line-height:1.6;resize:vertical}
   .site-header,.site-footer,.hero-copy,.tool-head,.tool-form,.result-actions,.remind,.result-empty,.result-note,.home-growth,.section,.end-tool,.faq-list,.cta-band{display:none!important}
   .hero{background:#fff;color:#000;padding:0}
   .hero-inner{display:block}
-  .hero-card{box-shadow:none;padding:0;margin:0}
+  .hero-card{border:1px solid #cfe3df;box-shadow:0 8px 24px rgba(9,60,54,.10);padding:0;margin:0}
   .result{border-top:0;margin:0;padding:0}
   .print-head{display:block;font-size:12px;margin:0 0 8px;color:#333}
   .band-track{display:none}
