@@ -36,7 +36,10 @@ function toNumber(raw: string): number | null {
   return Number.isFinite(value) ? value : null;
 }
 
-export function GrowthBandTool({ t }: { t: Strings }) {
+export function GrowthBandTool({ t, idPrefix = "" }: { t: Strings; idPrefix?: string }) {
+  // On its own page the tool keeps the plain ids the tool spec and the site's
+  // own script address (#sex, #month, #height); a second instance gets a prefix.
+  const fieldId = (name: string) => (idPrefix ? `${idPrefix}-${name}` : name);
   const [sex, setSex] = useState<"" | Sex>("");
   const [month, setMonth] = useState("");
   const [values, setValues] = useState(EMPTY_VALUES);
@@ -126,12 +129,12 @@ export function GrowthBandTool({ t }: { t: Strings }) {
       <form className="tool-form" onSubmit={submit} noValidate>
         <div className="field-row">
           <div className="field">
-            <label className="field-label" htmlFor="sex">
+            <label className="field-label" htmlFor={fieldId("sex")}>
               {t.sexLabel}
             </label>
             <select
               ref={sexRef}
-              id="sex"
+              id={fieldId("sex")}
               name="sex" data-tool-input="sex"
               className="select"
               value={sex}
@@ -143,13 +146,13 @@ export function GrowthBandTool({ t }: { t: Strings }) {
             </select>
           </div>
           <div className="field">
-            <label className="field-label" htmlFor="month">
+            <label className="field-label" htmlFor={fieldId("month")}>
               {t.monthLabel}
               <span className="field-unit">（{t.monthsUnit}）</span>
             </label>
             <input
               ref={monthRef}
-              id="month"
+              id={fieldId("month")}
               name="month" data-tool-input="month"
               className="input"
               type="text"
@@ -158,9 +161,9 @@ export function GrowthBandTool({ t }: { t: Strings }) {
               placeholder={t.monthPlaceholder}
               value={month}
               onChange={(event) => setMonth(event.target.value)}
-              aria-describedby="month-hint"
+              aria-describedby={fieldId("month-hint")}
             />
-            <p className="field-hint" id="month-hint">
+            <p className="field-hint" id={fieldId("month-hint")}>
               {t.monthHint}
             </p>
           </div>
@@ -169,13 +172,13 @@ export function GrowthBandTool({ t }: { t: Strings }) {
         <div className="field-3">
           {METRICS.map((entry, index) => (
             <div className="field" key={entry.field}>
-              <label className="field-label" htmlFor={entry.field}>
+              <label className="field-label" htmlFor={fieldId(entry.field)}>
                 {t[entry.labelKey]}
                 <span className="field-unit">（{unit(entry.metric)}）</span>
               </label>
               <input
                 ref={index === 0 ? measureRef : undefined}
-                id={entry.field}
+                id={fieldId(entry.field)}
                 name={entry.field}
                 data-tool-input={entry.field}
                 className="input"

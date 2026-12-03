@@ -4,6 +4,7 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { MonthlyGuideTool } from "./MonthlyGuideTool";
+import { GrowthBandTool } from "./GrowthBandTool";
 import { CtaBand, DataTable, FaqList, ItemList, Prose, SectionHead, StepList } from "./PageParts";
 import type { FaqEntry, PlainCta, Section } from "./PageParts";
 
@@ -54,6 +55,14 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
               <img src="/images/measure-length.png" alt={t.heroFigureAlt} width={880} height={660} />
               <figcaption>{t.heroFigureCaption}</figcaption>
             </figure>
+          </div>
+        </section>
+
+        <section className="home-growth" id="shengao" data-section="shengao">
+          <div className="container">
+            <div className="grow-card">
+              <GrowthBandTool t={t} idPrefix="home-growth" />
+            </div>
           </div>
         </section>
 

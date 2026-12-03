@@ -111,8 +111,12 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+import { handleReminderRequest, runReminderJob } from "./backend/reminders.mjs";
+
 export default {
   async fetch(request, env) {
+    const reminderResponse = await handleReminderRequest(request, env);
+    if (reminderResponse) return reminderResponse;
     const apiResponse = await handleApiRequest(request, env);
     if (apiResponse) return apiResponse;
     const secureUrl = httpsRedirectFor(request.url);
@@ -159,5 +163,11 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+  },
+
+  // The monthly reminder job (wrangler.toml triggers): one email in the week a
+  // child enters the next month, to the paid, verified opt-ins only.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runReminderJob(env));
   },
 };

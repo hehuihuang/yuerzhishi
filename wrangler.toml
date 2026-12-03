@@ -73,3 +73,9 @@ binding = "DB"
 database_name = "yuerzhishi-prod"
 database_id = "4a435379-7c0b-4fad-9aac-453879dde9d5"
 migrations_dir = "migrations"
+
+[env.preview.triggers]
+crons = ["17 3 * * *"]
+
+[env.production.triggers]
+crons = ["17 3 * * *"]

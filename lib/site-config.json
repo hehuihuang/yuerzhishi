@@ -6,779 +6,282 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "育儿知识：0–3岁宝宝按月龄看要注意什么、吃什么、做什么",
-    "description": "输入宝宝生日当场算出月龄，免费读这个月要注意什么、吃什么、做什么，再对照身高、体重、头围参考区间。不用注册。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "当月指引",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "6be9c542133c4c06e4a912708e6feb2b6d04318ad43bad50d078c44e6748746d",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:5e5b656465906f4ba1dd4c2cb3c8584081082f903cbf6d4d55603bc70259e4ed",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/shengao-tizhong/",
-    "contentKey": "growth-tool",
-    "title": "宝宝身高体重对照表：输一个数看落在参考区间哪里",
-    "description": "宝宝身高体重对照表：选性别和月龄，填身高、体重、头围中任一项，马上得到参考区间上下限、这个数在区间里的位置和一句结论。在浏览器里算，数值不上传。",
-    "index": true,
-    "canonical": "/shengao-tizhong/",
-    "navLabel": "身高体重对照",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/shengao-tizhong/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f9d744ef4bb36f7d6514159b25f4c0d5fc0789e196c0608da3cd978c0a1f42e8",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:e3c7c388804fdc179d5d1bdf87458d57a9183c3e0dda91ed1ee5a51019afe024",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "育儿知识价格：免费读到几岁、付费买什么",
-    "description": "育儿知识价格：免费版免登录读月龄要点，家庭版、多宝版与36个月合集买断给每月提醒、可打印清单与宝宝档案，价格与额度一次看清。",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "价格",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "3f9caed017156b4464ca2225ee049485d764e713565f6a93a37884cf3db29373",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:025ff5ea49090f4e21f58e0924b5166f72afbe72156d1cce09e327ea0cf2437f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "育儿知识隐私政策：这个站在浏览器里跑了什么",
-    "description": "育儿知识隐私政策：月龄计算和生长的对照在浏览器内完成，生日与身高体重头围不上传；说明购买、表单与本机档案分别怎么处理。",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "隐私政策",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f54cd7753ae9d32e6f075fc433b515b63c4ea18274bf8f714b566916ce5a6f7f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e506a8b05eb579c63a1c14c2fdee2a6e24c9c818b9eb18d3934b989c20051eec",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "育儿知识使用条款：内容怎么用、由谁负责",
-    "description": "育儿知识使用条款：说明这些月龄内容与生长区间是参考资料而非诊断，个人可读可打印，付费与买断怎么算，以及本站与品牌的独立关系。",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "使用条款",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "40397e146a5f712079e3138f9f1294ee316a7bd6da8757d3e6f06b12867b992a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2f66196e110193b2e6753d014a4de08b12764be198f4cd394c2bcd0430938d5b",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "联系我们：内容更正、订阅问题与隐私请求",
-    "description": "育儿知识联系页：写月龄条目更正、订阅与账单问题、功能建议或删除数据，用页面上的表单写清该带的信息，就知道多久会收到回复。",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "联系我们",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "df5ef90860a17b2b5e87ffdb8a078681a332b76460aef08a3550ddab42f1d8f7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:bf621cc0de09ad1587baf392689766d0f5c285a85b573d693211558f8d159f15",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "育儿知识：0–3岁宝宝按月龄看要注意什么、吃什么、做什么",
+      "description": "输入宝宝生日当场算出月龄，免费读这个月要注意什么、吃什么、做什么，再对照身高、体重、头围参考区间。不用注册。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "当月指引",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "6be9c542133c4c06e4a912708e6feb2b6d04318ad43bad50d078c44e6748746d",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:5e5b656465906f4ba1dd4c2cb3c8584081082f903cbf6d4d55603bc70259e4ed",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/shengao-tizhong/",
+      "contentKey": "growth-tool",
+      "title": "宝宝身高体重对照表：输一个数看落在参考区间哪里",
+      "description": "宝宝身高体重对照表：选性别和月龄，填身高、体重、头围中任一项，马上得到参考区间上下限、这个数在区间里的位置和一句结论。在浏览器里算，数值不上传。",
+      "index": true,
+      "canonical": "/shengao-tizhong/",
+      "navLabel": "身高体重对照",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/shengao-tizhong/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f9d744ef4bb36f7d6514159b25f4c0d5fc0789e196c0608da3cd978c0a1f42e8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e3c7c388804fdc179d5d1bdf87458d57a9183c3e0dda91ed1ee5a51019afe024",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "育儿知识价格：免费读到几岁、付费买什么",
+      "description": "育儿知识价格：免费版免登录读月龄要点，家庭版、多宝版与36个月合集买断给每月提醒、可打印清单与宝宝档案，价格与额度一次看清。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "价格",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "3f9caed017156b4464ca2225ee049485d764e713565f6a93a37884cf3db29373",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:025ff5ea49090f4e21f58e0924b5166f72afbe72156d1cce09e327ea0cf2437f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "育儿知识隐私政策：这个站在浏览器里跑了什么",
+      "description": "育儿知识隐私政策：月龄计算和生长的对照在浏览器内完成，生日与身高体重头围不上传；说明购买、表单与本机档案分别怎么处理。",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "隐私政策",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f54cd7753ae9d32e6f075fc433b515b63c4ea18274bf8f714b566916ce5a6f7f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e506a8b05eb579c63a1c14c2fdee2a6e24c9c818b9eb18d3934b989c20051eec",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "育儿知识使用条款：内容怎么用、由谁负责",
+      "description": "育儿知识使用条款：说明这些月龄内容与生长区间是参考资料而非诊断，个人可读可打印，付费与买断怎么算，以及本站与品牌的独立关系。",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "使用条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "40397e146a5f712079e3138f9f1294ee316a7bd6da8757d3e6f06b12867b992a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2f66196e110193b2e6753d014a4de08b12764be198f4cd394c2bcd0430938d5b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系我们：内容更正、订阅问题与隐私请求",
+      "description": "育儿知识联系页：写月龄条目更正、订阅与账单问题、功能建议或删除数据，用页面上的表单写清该带的信息，就知道多久会收到回复。",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "联系我们",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "df5ef90860a17b2b5e87ffdb8a078681a332b76460aef08a3550ddab42f1d8f7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:bf621cc0de09ad1587baf392689766d0f5c285a85b573d693211558f8d159f15",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    }
+  ],
   "nav": [
-  {
-    "label": "当月指引",
-    "href": "/"
-  },
-  {
-    "label": "价格",
-    "href": "/pricing/"
-  },
-  {
-    "label": "身高体重对照",
-    "href": "/shengao-tizhong/"
-  }
-],
+    {
+      "label": "当月指引",
+      "href": "/"
+    },
+    {
+      "label": "价格",
+      "href": "/pricing/"
+    },
+    {
+      "label": "身高体重对照",
+      "href": "/shengao-tizhong/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f1f4f3",
-  "surface": "#ffffff",
-  "text": "#10292b",
-  "accent": "#0f6b62",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "一个 1200px 容器、12 栏栅格；首屏固定 5:7 两栏（承诺 | 工具），首屏以下按「一栏讲一件事、两栏并置相关",
-  "navigationModel": "页眉左边是标记与站名，紧挨着四条链接（当月指引、身高体重对照、价格、联系我们），最右一颗实心主按钮通向本页工具或价格；站",
-  "heroComposition": "深湖蓝色场横贯首屏，左边宋体两行标题 + 一句导语 + 一张贴角照片，右边一张白卡就是工具；卡内的结果一展开，画面重心落",
-  "radiusFamily": "16px 的卡、12px 的控件与按钮、999px 的区间带；内层圆角永远比外层小 4px。",
-  "buttonGeometry": "48px 高、12px 圆角、水平 24px 内边距的实心块；全站只有一种主按钮形状，未就绪时只降对比。",
-  "surfaceTreatment": "卡是纯白填充坐在浅冷灰的底上，靠一档明度差分开，不描边、不投影；只有首屏工具卡与浮层允许投影。",
-  "backgroundTexture": "没有纹理；深湖蓝色场与白卡之间的明度差就是全部的层次。",
-  "dataDisplay": "数值一律用区间带表达：灰色轨道、浅绿区间块、中间一根中位线、体温红圆点是访客自己的数；数字用等宽数字格式排在带子下方一行",
-  "iconLanguage": "不用图标字体；只有自绘的 1.5px 圆头细线小记号（尺、笔、体温计），只出现在来源与就医提示旁。",
-  "sectionSequence": [
-    "how-it-works-sources",
-    "record",
-    "stages",
-    "visit-limits",
-    "close"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "结果 180ms 淡入上移 6px",
-    "区间点 260ms 滑到位置",
-    "月份切换 200ms 交叉淡入"
-  ],
-  "typeScale": 1.45,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 48,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#f1f4f3",
     "surface": "#ffffff",
     "text": "#10292b",
     "accent": "#0f6b62",
-    "secondary": "#b4413c",
-    "gradient": {
-      "angle": 180,
-      "from": "#d6e4e2",
-      "to": "#adcbc8"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "一个 1200px 容器、12 栏栅格；首屏固定 5:7 两栏（承诺 | 工具），首屏以下按「一栏讲一件事、两栏并置相关",
+    "navigationModel": "页眉左边是标记与站名，紧挨着四条链接（当月指引、身高体重对照、价格、联系我们），最右一颗实心主按钮通向本页工具或价格；站",
+    "heroComposition": "深湖蓝色场横贯首屏，左边宋体两行标题 + 一句导语 + 一张贴角照片，右边一张白卡就是工具；卡内的结果一展开，画面重心落",
+    "radiusFamily": "16px 的卡、12px 的控件与按钮、999px 的区间带；内层圆角永远比外层小 4px。",
+    "buttonGeometry": "48px 高、12px 圆角、水平 24px 内边距的实心块；全站只有一种主按钮形状，未就绪时只降对比。",
+    "surfaceTreatment": "卡是纯白填充坐在浅冷灰的底上，靠一档明度差分开，不描边、不投影；只有首屏工具卡与浮层允许投影。",
+    "backgroundTexture": "没有纹理；深湖蓝色场与白卡之间的明度差就是全部的层次。",
+    "dataDisplay": "数值一律用区间带表达：灰色轨道、浅绿区间块、中间一根中位线、体温红圆点是访客自己的数；数字用等宽数字格式排在带子下方一行",
+    "iconLanguage": "不用图标字体；只有自绘的 1.5px 圆头细线小记号（尺、笔、体温计），只出现在来源与就医提示旁。",
+    "sectionSequence": [
+      "how-it-works-sources",
+      "record",
+      "stages",
+      "visit-limits",
+      "close"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "结果 180ms 淡入上移 6px",
+      "区间点 260ms 滑到位置",
+      "月份切换 200ms 交叉淡入"
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f1f4f3",
+      "surface": "#ffffff",
+      "text": "#10292b",
+      "accent": "#0f6b62",
+      "secondary": "#b4413c",
+      "gradient": {
+        "angle": 180,
+        "from": "#d6e4e2",
+        "to": "#adcbc8"
+      },
+      "font": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", system-ui, sans-serif",
+      "headingFont": "\"Noto Serif SC\", \"Songti SC\", \"STSong\", \"SimSun\", Georgia, serif"
     },
-    "font": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", system-ui, sans-serif",
-    "headingFont": "\"Noto Serif SC\", \"Songti SC\", \"STSong\", \"SimSun\", Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "宋体两行大标题 + 一句不超过 30 字的导语，标题下不放徽章行、不放统计条",
-    "tool": "一张白卡包住整条闭环：输入一行、一颗主按钮、结果在原位展开；卡的宽度不随状态变化",
-    "media": "照片裁成 4:3 或 3:4，圆角 16px；首屏那张用胶带角压住、倾斜 1.5 度",
-    "actions": "一句说明 + 一颗主按钮，按钮文字用工具自己的动词，锚回本页工具"
-  },
-  "aestheticDirection": "夜灯区间条：深湖蓝的夜色色场 + 一条像儿保手册生长带那样的横带，铅笔点落在带上；宋体撑标题、系统黑体读正文，不用奶白纸",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.1,
-      "section": 1.3
+    "variantDefaults": {
+      "hero": "宋体两行大标题 + 一句不超过 30 字的导语，标题下不放徽章行、不放统计条",
+      "tool": "一张白卡包住整条闭环：输入一行、一颗主按钮、结果在原位展开；卡的宽度不随状态变化",
+      "media": "照片裁成 4:3 或 3:4，圆角 16px；首屏那张用胶带角压住、倾斜 1.5 度",
+      "actions": "一句说明 + 一颗主按钮，按钮文字用工具自己的动词，锚回本页工具"
     },
-    "displayFloorBoost": 1.06,
-    "textureOpacity": 0.06,
-    "motion": {
-      "duration": 0.7,
-      "distance": 0.6,
-      "ease": "cubic-bezier(0.2,0.7,0.3,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "0–3岁宝宝这个月要注意什么：育儿知识按月龄看",
-    "lede": "填上生日，当场读这个月的注意、吃、做，再把体检单上的数放进参考区间看一眼。"
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "夜灯区间条：深湖蓝的夜色色场 + 一条像儿保手册生长带那样的横带，铅笔点落在带上；宋体撑标题、系统黑体读正文，不用奶白纸",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.1,
+        "section": 1.3
       },
-      {
-        "type": "row",
-        "variant": "首屏：深湖蓝色场，左栏 5（标题、一句话、贴角照片），右栏 7（整张工具卡）",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "宋体两行标题 + 一句导语，标题下一道不到 60 字的说明，不放徽章行",
-                "source": "answer",
-                "emphasis": "lead"
-              },
-              {
-                "type": "media",
-                "variant": "贴角照片卡：轻微倾斜、四角胶带，压在海报式标题下",
-                "source": "answer",
-                "motion": "载入时 160ms 淡入，不位移"
-              }
-            ]
-          },
-          {
-            "type": "tool",
-            "variant": "一张白卡：生日与性别一行、主按钮一颗、结果在卡内原位展开为三段 + 三条区间带",
-            "source": "tool",
-            "emphasis": "lead",
-            "span": 7,
-            "capability": "monthly-guide",
-            "motion": "结果 180ms 淡入上移 6px，区间点 260ms 滑到位置；reduced-motion 下直接就位"
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "prose",
-            "variant": "两栏并置的第一栏：区间从哪来、为什么停在 36 个月",
-            "source": "how-it-works",
-            "span": 6
-          },
-          {
-            "type": "cards",
-            "variant": "三张来源卡，每张一句 + 一条 WHO 原页外链",
-            "source": "sources",
-            "span": 6
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "media",
-            "variant": "横幅照片，右缘与卡片对齐",
-            "source": "record",
-            "span": 5,
-            "collapse": "stack"
-          },
-          {
-            "type": "cards",
-            "variant": "三张记录要点卡：怎么量才可比 / 多久记一次 / 看得出什么",
-            "source": "record",
-            "span": 7
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "steps",
-            "variant": "四段年龄横排四格，格子之间只用留白和字号分层，不画竖线",
-            "source": "stages",
-            "span": 12,
-            "collapse": "scroll",
-            "mobilePresentation": "cards"
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "prose",
-            "variant": "就医时机：三条并列加一条观察",
-            "source": "visit",
-            "emphasis": "normal",
-            "span": 6
-          },
-          {
-            "type": "prose",
-            "variant": "本站做不到的事，体温红只用在就医一句的小标记上",
-            "source": "limits",
-            "span": 6
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "actions",
-            "variant": "一句 + 一颗主按钮，按钮文字用工具自己的动词「算算这个月」，锚到本页工具",
-            "source": "close",
-            "emphasis": "lead",
-            "span": 12
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.06,
+      "textureOpacity": 0.06,
+      "motion": {
+        "duration": 0.7,
+        "distance": 0.6,
+        "ease": "cubic-bezier(0.2,0.7,0.3,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/shengao-tizhong/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "variant": "与首页同一套首屏：左栏 5 讲这张表做什么，右栏 7 是工具卡，默认已选性别与月龄",
-          "children": [
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "宋体两行标题 + 一句导语，标题下不提价格",
-                  "source": "answer",
-                  "emphasis": "lead"
-                }
-              ]
-            },
-            {
-              "type": "tool",
-              "variant": "性别与月龄一行、三个可填字段、主按钮「看落在区间哪里」，下方原位出现三条区间带",
-              "source": "tool",
-              "emphasis": "lead",
-              "span": 7,
-              "capability": "growth-band"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "cards",
-              "variant": "三条读法卡：在区间里不等于及格 / 单次说明不了走向 / 区间宽是正常的",
-              "source": "how-to-read",
-              "span": 7,
-              "collapse": "stack"
-            },
-            {
-              "type": "media",
-              "variant": "竖幅照片，与卡片顶边对齐",
-              "source": "how-to-read",
-              "span": 5,
-              "collapse": "stack"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "五条来源，每条一句 + WHO 原页外链",
-              "source": "sources",
-              "span": 6
-            },
-            {
-              "type": "prose",
-              "variant": "四条做不到的事，早产儿校正放第一条",
-              "source": "limits",
-              "span": 6
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "actions",
-              "variant": "一句 + 主按钮「把体检单上的数填进去」，锚回本页工具",
-              "source": "close",
-              "emphasis": "lead",
-              "span": 12
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "0–3岁宝宝这个月要注意什么：育儿知识按月龄看",
+      "lede": "填上生日，当场读这个月的注意、吃、做，再把体检单上的数放进参考区间看一眼。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "一句说清这些方案给谁，不写价格的短标题；月付／年付切换放在卡片组上沿",
-              "source": "plans",
-              "emphasis": "lead",
-              "span": 12
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "cards",
-              "variant": "四张方案卡并排（家庭版月/年、多宝版月/年）+ 一张 36 个月合集买断卡，每张一个大字价格、一段感受句、额度小字、自己",
-              "source": "plans",
-              "span": 12,
-              "collapse": "scroll",
-              "mobilePresentation": "cards"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "table",
-              "variant": "一张对照表，每行一个差异项，表头是四档 + 买断",
-              "source": "compare",
-              "span": 12,
-              "mobilePresentation": "cards"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "免费版能做什么，不重复卡片上的额度数字",
-              "source": "free",
-              "span": 6
-            },
-            {
-              "type": "prose",
-              "variant": "付款与取消一行，安全结账由 Stripe 处理",
-              "source": "trust",
-              "span": 6
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "faq",
-              "variant": "五条计费、换档、取消、退款问答，答案里不再出现价格数字",
-              "source": "trust",
-              "span": 12
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "法律页的标题 + 导语，行长限制在 36em，居中偏左",
-              "source": "tool",
-              "emphasis": "lead",
-              "span": 12
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "什么时候才会有你的信息",
-              "source": "account",
-              "span": 6
-            },
-            {
-              "type": "prose",
-              "variant": "Cookie 与统计",
-              "source": "cookies",
-              "span": 6
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "关于孩子的信息",
-              "source": "children",
-              "span": 6
-            },
-            {
-              "type": "prose",
-              "variant": "你可以让我们做什么，内含联系页链接",
-              "source": "rights",
-              "span": 6
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "政策变更与更新日期",
-              "source": "changes",
-              "span": 12
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "标题 + 三句话导语，再说这是什么、给谁用",
-              "source": "scope",
-              "emphasis": "lead",
-              "span": 12
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "可以怎么用、不可以怎么用两段",
-              "source": "license",
-              "span": 6
-            },
-            {
-              "type": "prose",
-              "variant": "订阅与买断的边界，指向价格页",
-              "source": "paid",
-              "span": 6
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "独立运营声明与来源",
-              "source": "disclaimer",
-              "span": 6
-            },
-            {
-              "type": "prose",
-              "variant": "责任与变更",
-              "source": "liability",
-              "span": 6
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "variant": "联系页首屏：左边写清四类消息各要带什么，右边就是表单本身，都不滚动就能看见",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "标题 + 一句导语 + 四类消息各一行",
-              "source": "what-to-write",
-              "emphasis": "lead",
-              "span": 5
-            },
-            {
-              "type": "form",
-              "variant": "三字段表单：类别（下拉）、回信邮箱、正文；下方一行 48px 主按钮，再下方一行状态文字",
-              "source": "what-to-write",
-              "span": 7,
-              "capability": "contact-message",
-              "children": [
-                {
-                  "type": "select",
-                  "label": "这条消息属于哪一类",
-                  "name": "category",
-                  "required": true,
-                  "options": [
-                    "内容更正",
-                    "订阅与账单",
-                    "功能建议",
-                    "隐私与删除"
-                  ]
-                },
-                {
-                  "type": "input",
-                  "label": "回信邮箱",
-                  "name": "email",
-                  "placeholder": "name@example.com",
-                  "required": true,
-                  "inputType": "email"
-                },
-                {
-                  "type": "textarea",
-                  "label": "写清哪个月龄、哪个页面、你看到什么",
-                  "name": "message",
-                  "required": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "多久能收到回复",
-              "source": "response",
-              "span": 6
-            },
-            {
-              "type": "prose",
-              "variant": "本站帮不了的事，就医提示用体温红小标记",
-              "source": "cannot-help",
-              "span": 6
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -901,599 +404,1117 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "写一条消息给站长",
-    "summary": "把访客填的类别、回信邮箱与正文整理成一条去空白、去多余换行的消息，交给平台的联系表单投递，并在页面上给出一行发送状态。",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
-      ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "表单内容存在本站自己的后台，只有站长能看到，问题处理完即删除。",
-    "inputs": [
-      {
-        "id": "category",
-        "kind": "select",
-        "label": "这条消息属于哪一类",
-        "required": true,
-        "options": [
-          {
-            "value": "correction",
-            "label": "内容更正"
-          },
-          {
-            "value": "billing",
-            "label": "订阅与账单"
-          },
-          {
-            "value": "idea",
-            "label": "功能建议"
-          },
-          {
-            "value": "privacy",
-            "label": "隐私与删除"
-          }
-        ]
-      },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "回信邮箱",
-        "required": true
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "写清哪个月龄、哪个页面、你看到什么",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "发送状态行"
-      }
-    ],
-    "states": {
-      "idle": "写清四件事中的一件，发送按钮可用。",
-      "working": "发送中，按钮文字改为「正在发送」，不重复提交。",
-      "success": "状态行说「已收到，工作日一个工作日内回复」。",
-      "error": "状态行说消息没发出，并给出可以直接复制的邮箱地址。",
-      "empty": "什么都没写时，按钮写明还缺邮箱与正文。"
-    },
-    "validation": [
-      {
-        "id": "message-required",
-        "rule": "category、email、message 三个字段都非空",
-        "message": "还缺邮箱或正文，写清一件事就能发。"
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 8192,
-      "notes": "正文一次最多 2000 字；不接收卡号、验证码、病历照片。"
-    },
-    "telemetry": [
-      "contact-submit",
-      "contact-error"
-    ]
-  }
-],
-  "toolSpecs": [
-  {
-    "id": "monthly-guide",
-    "title": "按月龄看当月三段",
-    "jtbd": "访客选定宝宝生日与性别后，在浏览器内用日期差算出 0–36 个月的月龄，同屏显示该月龄的「要注意」「吃什么」「做什么」三段条目和一张该性别该月龄的参考区间图（身高、体重、头围的区间上下限），并把已填的数值标在区间上的位置，全程无上传、无服务端请求。",
-    "inputs": [
-      {
-        "id": "birthday",
-        "kind": "text",
-        "label": "宝宝生日",
-        "placeholder": "2025-06-01",
-        "required": true
-      },
-      {
-        "id": "sex",
-        "kind": "select",
-        "label": "性别",
-        "required": true,
-        "options": [
-          {
-            "value": "boy",
-            "label": "男孩"
-          },
-          {
-            "value": "girl",
-            "label": "女孩"
-          }
-        ]
-      },
-      {
-        "id": "height",
-        "kind": "number",
-        "label": "身高（cm，可不填）"
-      },
-      {
-        "id": "weight",
-        "kind": "number",
-        "label": "体重（kg，可不填）"
-      },
-      {
-        "id": "head",
-        "kind": "number",
-        "label": "头围（cm，可不填）"
-      }
-    ],
-    "output": {
-      "label": "当月三段与参考区间条",
-      "description": "一行月龄（例如「8 个月 12 天」）、「要注意」「吃什么」「做什么」三段条目、身高体重头围三条参考区间带与所填数值在带上的点，以及月龄超出 0–36 个月时的一句覆盖说明。"
-    },
-    "acceptance": [
-      {
-        "id": "birthday-only",
-        "given": {
-          "birthday": "2025-06-01",
-          "sex": "boy"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "个月"
-          },
-          {
-            "kind": "contains",
-            "value": "要注意"
-          },
-          {
-            "kind": "contains",
-            "value": "吃什么"
-          },
-          {
-            "kind": "contains",
-            "value": "做什么"
-          },
-          {
-            "kind": "contains",
-            "value": "区间"
-          }
-        ]
-      },
-      {
-        "id": "one-measure-marked",
-        "given": {
-          "birthday": "2025-06-01",
-          "sex": "girl",
-          "height": "68"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "68"
-          },
-          {
-            "kind": "contains",
-            "value": "区间"
-          },
-          {
-            "kind": "contains",
-            "value": "个月"
-          }
-        ]
-      },
-      {
-        "id": "over-36-months",
-        "given": {
-          "birthday": "2018-01-01",
-          "sex": "boy"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "36"
-          },
-          {
-            "kind": "contains",
-            "value": "覆盖"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "生日、性别与身高体重头围只在当前页面参与计算，不上传、不写服务端；参考区间随页面加载的公开生长标准表在本地查表。"
   },
-  {
-    "id": "growth-band",
-    "title": "看一个数值落在区间哪里",
-    "jtbd": "访客选定性别与月龄并至少填身高、体重、头围中的一项时，在浏览器内从内置的公开生长标准表取出该性别该月龄的参考区间，返回区间上下限、所填数值在区间中的位置与一句结论，并对超出 0–36 个月覆盖范围的输入给出覆盖说明而不是报错。",
-    "inputs": [
-      {
-        "id": "sex",
-        "kind": "select",
-        "label": "性别",
-        "required": true,
-        "options": [
+  "routeCompositions": {
+    "/shengao-tizhong/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "value": "boy",
-            "label": "男孩"
+            "type": "nav"
           },
           {
-            "value": "girl",
-            "label": "女孩"
+            "type": "row",
+            "variant": "与首页同一套首屏：左栏 5 讲这张表做什么，右栏 7 是工具卡，默认已选性别与月龄",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "宋体两行标题 + 一句导语，标题下不提价格",
+                    "source": "answer",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "tool",
+                "variant": "性别与月龄一行、三个可填字段、主按钮「看落在区间哪里」，下方原位出现三条区间带",
+                "source": "tool",
+                "emphasis": "lead",
+                "span": 7,
+                "capability": "growth-band"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "三条读法卡：在区间里不等于及格 / 单次说明不了走向 / 区间宽是正常的",
+                "source": "how-to-read",
+                "span": 7,
+                "collapse": "stack"
+              },
+              {
+                "type": "media",
+                "variant": "竖幅照片，与卡片顶边对齐",
+                "source": "how-to-read",
+                "span": 5,
+                "collapse": "stack"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "五条来源，每条一句 + WHO 原页外链",
+                "source": "sources",
+                "span": 6
+              },
+              {
+                "type": "prose",
+                "variant": "四条做不到的事，早产儿校正放第一条",
+                "source": "limits",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "actions",
+                "variant": "一句 + 主按钮「把体检单上的数填进去」，锚回本页工具",
+                "source": "close",
+                "emphasis": "lead",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
           }
         ]
-      },
-      {
-        "id": "month",
-        "kind": "number",
-        "label": "月龄（0–36）",
-        "placeholder": "8",
-        "required": true
-      },
-      {
-        "id": "height",
-        "kind": "number",
-        "label": "身高（cm）"
-      },
-      {
-        "id": "weight",
-        "kind": "number",
-        "label": "体重（kg）"
-      },
-      {
-        "id": "head",
-        "kind": "number",
-        "label": "头围（cm）"
       }
-    ],
-    "output": {
-      "label": "三组参考区间与点位",
-      "description": "每填一项给一条区间带：区间上下限、所填数值在带上的位置、一句结论（例如「落在区间内」），月龄超出 0–36 时给一句覆盖说明。"
     },
-    "acceptance": [
-      {
-        "id": "height-at-8-months",
-        "given": {
-          "sex": "boy",
-          "month": "8",
-          "height": "68"
-        },
-        "expect": [
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "68"
+            "type": "nav"
           },
           {
-            "kind": "contains",
-            "value": "区间"
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "一句说清这些方案给谁，不写价格的短标题；月付／年付切换放在卡片组上沿",
+                "source": "plans",
+                "emphasis": "lead",
+                "span": 12
+              }
+            ]
           },
           {
-            "kind": "contains",
-            "value": "8"
-          }
-        ]
-      },
-      {
-        "id": "weight-only",
-        "given": {
-          "sex": "girl",
-          "month": "12",
-          "weight": "9"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "9"
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "四张方案卡并排（家庭版月/年、多宝版月/年）+ 一张 36 个月合集买断卡，每张一个大字价格、一段感受句、额度小字、自己",
+                "source": "plans",
+                "span": 12,
+                "collapse": "scroll",
+                "mobilePresentation": "cards"
+              }
+            ]
           },
           {
-            "kind": "contains",
-            "value": "区间"
-          }
-        ]
-      },
-      {
-        "id": "beyond-36",
-        "given": {
-          "sex": "girl",
-          "month": "40",
-          "height": "100"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "36"
+            "type": "row",
+            "children": [
+              {
+                "type": "table",
+                "variant": "一张对照表，每行一个差异项，表头是四档 + 买断",
+                "source": "compare",
+                "span": 12,
+                "mobilePresentation": "cards"
+              }
+            ]
           },
           {
-            "kind": "contains",
-            "value": "覆盖"
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "免费版能做什么，不重复卡片上的额度数字",
+                "source": "free",
+                "span": 6
+              },
+              {
+                "type": "prose",
+                "variant": "付款与取消一行，安全结账由 Stripe 处理",
+                "source": "trust",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "faq",
+                "variant": "五条计费、换档、取消、退款问答，答案里不再出现价格数字",
+                "source": "trust",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
           }
         ]
       }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "法律页的标题 + 导语，行长限制在 36em，居中偏左",
+                "source": "tool",
+                "emphasis": "lead",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "什么时候才会有你的信息",
+                "source": "account",
+                "span": 6
+              },
+              {
+                "type": "prose",
+                "variant": "Cookie 与统计",
+                "source": "cookies",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "关于孩子的信息",
+                "source": "children",
+                "span": 6
+              },
+              {
+                "type": "prose",
+                "variant": "你可以让我们做什么，内含联系页链接",
+                "source": "rights",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "政策变更与更新日期",
+                "source": "changes",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "标题 + 三句话导语，再说这是什么、给谁用",
+                "source": "scope",
+                "emphasis": "lead",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "可以怎么用、不可以怎么用两段",
+                "source": "license",
+                "span": 6
+              },
+              {
+                "type": "prose",
+                "variant": "订阅与买断的边界，指向价格页",
+                "source": "paid",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "独立运营声明与来源",
+                "source": "disclaimer",
+                "span": 6
+              },
+              {
+                "type": "prose",
+                "variant": "责任与变更",
+                "source": "liability",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "联系页首屏：左边写清四类消息各要带什么，右边就是表单本身，都不滚动就能看见",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "标题 + 一句导语 + 四类消息各一行",
+                "source": "what-to-write",
+                "emphasis": "lead",
+                "span": 5
+              },
+              {
+                "type": "form",
+                "variant": "三字段表单：类别（下拉）、回信邮箱、正文；下方一行 48px 主按钮，再下方一行状态文字",
+                "source": "what-to-write",
+                "span": 7,
+                "capability": "contact-message",
+                "children": [
+                  {
+                    "type": "select",
+                    "label": "这条消息属于哪一类",
+                    "name": "category",
+                    "required": true,
+                    "options": [
+                      "内容更正",
+                      "订阅与账单",
+                      "功能建议",
+                      "隐私与删除"
+                    ]
+                  },
+                  {
+                    "type": "input",
+                    "label": "回信邮箱",
+                    "name": "email",
+                    "placeholder": "name@example.com",
+                    "required": true,
+                    "inputType": "email"
+                  },
+                  {
+                    "type": "textarea",
+                    "label": "写清哪个月龄、哪个页面、你看到什么",
+                    "name": "message",
+                    "required": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "多久能收到回复",
+                "source": "response",
+                "span": 6
+              },
+              {
+                "type": "prose",
+                "variant": "本站帮不了的事，就医提示用体温红小标记",
+                "source": "cannot-help",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "首屏：深湖蓝色场，左栏 5（标题、一句话、贴角照片），右栏 7（整张工具卡）",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "宋体两行标题 + 一句导语，标题下一道不到 60 字的说明，不放徽章行",
+                    "source": "answer",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "贴角照片卡：轻微倾斜、四角胶带，压在海报式标题下",
+                    "source": "answer",
+                    "motion": "载入时 160ms 淡入，不位移"
+                  }
+                ]
+              },
+              {
+                "type": "tool",
+                "variant": "一张白卡：生日与性别一行、主按钮一颗、结果在卡内原位展开为三段 + 三条区间带",
+                "source": "tool",
+                "emphasis": "lead",
+                "span": 7,
+                "capability": "monthly-guide",
+                "motion": "结果 180ms 淡入上移 6px，区间点 260ms 滑到位置；reduced-motion 下直接就位"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "两栏并置的第一栏：区间从哪来、为什么停在 36 个月",
+                "source": "how-it-works",
+                "span": 6
+              },
+              {
+                "type": "cards",
+                "variant": "三张来源卡，每张一句 + 一条 WHO 原页外链",
+                "source": "sources",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "media",
+                "variant": "横幅照片，右缘与卡片对齐",
+                "source": "record",
+                "span": 5,
+                "collapse": "stack"
+              },
+              {
+                "type": "cards",
+                "variant": "三张记录要点卡：怎么量才可比 / 多久记一次 / 看得出什么",
+                "source": "record",
+                "span": 7
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "四段年龄横排四格，格子之间只用留白和字号分层，不画竖线",
+                "source": "stages",
+                "span": 12,
+                "collapse": "scroll",
+                "mobilePresentation": "cards"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "就医时机：三条并列加一条观察",
+                "source": "visit",
+                "emphasis": "normal",
+                "span": 6
+              },
+              {
+                "type": "prose",
+                "variant": "本站做不到的事，体温红只用在就医一句的小标记上",
+                "source": "limits",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "actions",
+                "variant": "一句 + 一颗主按钮，按钮文字用工具自己的动词「算算这个月」，锚到本页工具",
+                "source": "close",
+                "emphasis": "lead",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "写一条消息给站长",
+      "summary": "把访客填的类别、回信邮箱与正文整理成一条去空白、去多余换行的消息，交给平台的联系表单投递，并在页面上给出一行发送状态。",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "表单内容存在本站自己的后台，只有站长能看到，问题处理完即删除。",
+      "inputs": [
+        {
+          "id": "category",
+          "kind": "select",
+          "label": "这条消息属于哪一类",
+          "required": true,
+          "options": [
+            {
+              "value": "correction",
+              "label": "内容更正"
+            },
+            {
+              "value": "billing",
+              "label": "订阅与账单"
+            },
+            {
+              "value": "idea",
+              "label": "功能建议"
+            },
+            {
+              "value": "privacy",
+              "label": "隐私与删除"
+            }
+          ]
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "回信邮箱",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "写清哪个月龄、哪个页面、你看到什么",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "发送状态行"
+        }
+      ],
+      "states": {
+        "idle": "写清四件事中的一件，发送按钮可用。",
+        "working": "发送中，按钮文字改为「正在发送」，不重复提交。",
+        "success": "状态行说「已收到，工作日一个工作日内回复」。",
+        "error": "状态行说消息没发出，并给出可以直接复制的邮箱地址。",
+        "empty": "什么都没写时，按钮写明还缺邮箱与正文。"
+      },
+      "validation": [
+        {
+          "id": "message-required",
+          "rule": "category、email、message 三个字段都非空",
+          "message": "还缺邮箱或正文，写清一件事就能发。"
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 8192,
+        "notes": "正文一次最多 2000 字；不接收卡号、验证码、病历照片。"
+      },
+      "telemetry": [
+        "contact-submit",
+        "contact-error"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "monthly-guide",
+      "title": "按月龄看当月三段",
+      "jtbd": "访客选定宝宝生日与性别后，在浏览器内用日期差算出 0–36 个月的月龄，同屏显示该月龄的「要注意」「吃什么」「做什么」三段条目和一张该性别该月龄的参考区间图（身高、体重、头围的区间上下限），并把已填的数值标在区间上的位置，全程无上传、无服务端请求。",
+      "inputs": [
+        {
+          "id": "birthday",
+          "kind": "text",
+          "label": "宝宝生日",
+          "placeholder": "2025-06-01",
+          "required": true
+        },
+        {
+          "id": "sex",
+          "kind": "select",
+          "label": "性别",
+          "required": true,
+          "options": [
+            {
+              "value": "boy",
+              "label": "男孩"
+            },
+            {
+              "value": "girl",
+              "label": "女孩"
+            }
+          ]
+        },
+        {
+          "id": "height",
+          "kind": "number",
+          "label": "身高（cm，可不填）"
+        },
+        {
+          "id": "weight",
+          "kind": "number",
+          "label": "体重（kg，可不填）"
+        },
+        {
+          "id": "head",
+          "kind": "number",
+          "label": "头围（cm，可不填）"
+        }
+      ],
+      "output": {
+        "label": "当月三段与参考区间条",
+        "description": "一行月龄（例如「8 个月 12 天」）、「要注意」「吃什么」「做什么」三段条目、身高体重头围三条参考区间带与所填数值在带上的点，以及月龄超出 0–36 个月时的一句覆盖说明。"
+      },
+      "acceptance": [
+        {
+          "id": "birthday-only",
+          "given": {
+            "birthday": "2025-06-01",
+            "sex": "boy"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "个月"
+            },
+            {
+              "kind": "contains",
+              "value": "要注意"
+            },
+            {
+              "kind": "contains",
+              "value": "吃什么"
+            },
+            {
+              "kind": "contains",
+              "value": "做什么"
+            },
+            {
+              "kind": "contains",
+              "value": "区间"
+            }
+          ]
+        },
+        {
+          "id": "one-measure-marked",
+          "given": {
+            "birthday": "2025-06-01",
+            "sex": "girl",
+            "height": "68"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "68"
+            },
+            {
+              "kind": "contains",
+              "value": "区间"
+            },
+            {
+              "kind": "contains",
+              "value": "个月"
+            }
+          ]
+        },
+        {
+          "id": "over-36-months",
+          "given": {
+            "birthday": "2018-01-01",
+            "sex": "boy"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "36"
+            },
+            {
+              "kind": "contains",
+              "value": "覆盖"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "生日、性别与身高体重头围只在当前页面参与计算，不上传、不写服务端；参考区间随页面加载的公开生长标准表在本地查表。"
+    },
+    {
+      "id": "growth-band",
+      "title": "看一个数值落在区间哪里",
+      "jtbd": "访客选定性别与月龄并至少填身高、体重、头围中的一项时，在浏览器内从内置的公开生长标准表取出该性别该月龄的参考区间，返回区间上下限、所填数值在区间中的位置与一句结论，并对超出 0–36 个月覆盖范围的输入给出覆盖说明而不是报错。",
+      "inputs": [
+        {
+          "id": "sex",
+          "kind": "select",
+          "label": "性别",
+          "required": true,
+          "options": [
+            {
+              "value": "boy",
+              "label": "男孩"
+            },
+            {
+              "value": "girl",
+              "label": "女孩"
+            }
+          ]
+        },
+        {
+          "id": "month",
+          "kind": "number",
+          "label": "月龄（0–36）",
+          "placeholder": "8",
+          "required": true
+        },
+        {
+          "id": "height",
+          "kind": "number",
+          "label": "身高（cm）"
+        },
+        {
+          "id": "weight",
+          "kind": "number",
+          "label": "体重（kg）"
+        },
+        {
+          "id": "head",
+          "kind": "number",
+          "label": "头围（cm）"
+        }
+      ],
+      "output": {
+        "label": "三组参考区间与点位",
+        "description": "每填一项给一条区间带：区间上下限、所填数值在带上的位置、一句结论（例如「落在区间内」），月龄超出 0–36 时给一句覆盖说明。"
+      },
+      "acceptance": [
+        {
+          "id": "height-at-8-months",
+          "given": {
+            "sex": "boy",
+            "month": "8",
+            "height": "68"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "68"
+            },
+            {
+              "kind": "contains",
+              "value": "区间"
+            },
+            {
+              "kind": "contains",
+              "value": "8"
+            }
+          ]
+        },
+        {
+          "id": "weight-only",
+          "given": {
+            "sex": "girl",
+            "month": "12",
+            "weight": "9"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "9"
+            },
+            {
+              "kind": "contains",
+              "value": "区间"
+            }
+          ]
+        },
+        {
+          "id": "beyond-36",
+          "given": {
+            "sex": "girl",
+            "month": "40",
+            "height": "100"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "36"
+            },
+            {
+              "kind": "contains",
+              "value": "覆盖"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "月龄与身高体重头围只在当前浏览器内查表与计算，不上传，也不需要注册。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "访客选定宝宝生日与性别后，在浏览器内用日期差算出 0–36 个月的月龄，同屏显示该月龄的「要注意」「吃什么」「做什么」三段条目和一张该性别该月龄的参考区间图（身高、体重、头围的区间上下限），并把已填的数值标在区间上的位置，全程无上传、无服务端请求。",
+      "访客选定性别与月龄并至少填身高、体重、头围中的一项时，在浏览器内从内置的公开生长标准表取出该性别该月龄的参考区间，返回区间上下限、所填数值在区间中的位置与一句结论，并对超出 0–36 个月覆盖范围的输入给出覆盖说明而不是报错。"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "月龄与身高体重头围只在当前浏览器内查表与计算，不上传，也不需要注册。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["访客选定宝宝生日与性别后，在浏览器内用日期差算出 0–36 个月的月龄，同屏显示该月龄的「要注意」「吃什么」「做什么」三段条目和一张该性别该月龄的参考区间图（身高、体重、头围的区间上下限），并把已填的数值标在区间上的位置，全程无上传、无服务端请求。","访客选定性别与月龄并至少填身高、体重、头围中的一项时，在浏览器内从内置的公开生长标准表取出该性别该月龄的参考区间，返回区间上下限、所填数值在区间中的位置与一句结论，并对超出 0–36 个月覆盖范围的输入给出覆盖说明而不是报错。"],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": true,
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
   "requiresBilling": true,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "c1174bc1c160039e404277e01891dd4a325123f4fccaa66cc0a02b30ad514c9e",
   "assetPlan": [
-  {
-    "path": "/images/measure-length.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "hero subject",
-    "source": "https://images.pexels.com/photos/16485163/pexels-photo-16485163.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/close-up-of-a-foot-of-a-baby-16485163/",
-    "license": "pexels-license",
-    "attribution": "Valeria Boltneva via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "做成一张倾斜 1.5 度、四角贴了胶带的照片卡，压在海报式标题下方，卡片内边距比页间距小一半；手机宽度下它退到工具卡之后，只留 96px 高的一条。",
-    "shape": "竖幅 4:3 裁切，上缘一角被胶带压住"
-  },
-  {
-    "path": "/images/record-notebook.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/4238517/pexels-photo-4238517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/pencil-on-a-notebook-4238517/",
-    "license": "pexels-license",
-    "attribution": "Ivan S via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "record",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "横幅 3:2，右缘与右侧卡片组对齐，圆角 16px；不加边框，靠白底卡片与灰底的关系分开。",
-    "shape": "横幅 3:2"
-  },
-  {
-    "path": "/images/stages-floor.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/3912436/pexels-photo-3912436.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/little-boy-crawling-on-the-floor-3912436/",
-    "license": "pexels-license",
-    "attribution": "Gustavo Fring via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "stages",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "与四段年龄的横排格子同一行的右侧，做成 3:4 竖幅，四格内容在左、照片在右，手机上照片落到格子之后。",
-    "shape": "竖幅 3:4"
-  },
-  {
-    "path": "/images/visit-nightstand.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/17378218/pexels-photo-17378218.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/lamp-and-alarm-clock-in-bedroom-17378218/",
-    "license": "pexels-license",
-    "attribution": "Jakub Zerdzicki via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "visit",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "与「就医时机」那一栏并置的小横幅，2:1 裁切，圆角 16px，灯色的暖光只在这一张照片里出现，不扩散到页面。",
-    "shape": "横幅 2:1"
-  },
-  {
-    "path": "/images/checkup-tape.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/39081597/pexels-photo-39081597.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/vintage-wooden-table-with-measuring-tape-39081597/",
-    "license": "pexels-license",
-    "attribution": "Jahra Tasfia Reza via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/shengao-tizhong/",
-    "sectionId": "how-to-read",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "与左侧三张读法卡顶边对齐的竖幅照片，圆角 16px，不加边框，手机上一律落到卡片之后。",
-    "shape": "竖幅 4:5"
-  },
-  {
-    "path": "/images/entities/plan-free.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-free",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-family-monthly.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-family-monthly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-family-yearly.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-family-yearly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-multi-monthly.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-multi-monthly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-multi-yearly.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-multi-yearly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-bundle-36m.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-bundle-36m",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/measure-length.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "hero subject",
+      "source": "https://images.pexels.com/photos/16485163/pexels-photo-16485163.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-a-foot-of-a-baby-16485163/",
+      "license": "pexels-license",
+      "attribution": "Valeria Boltneva via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "做成一张倾斜 1.5 度、四角贴了胶带的照片卡，压在海报式标题下方，卡片内边距比页间距小一半；手机宽度下它退到工具卡之后，只留 96px 高的一条。",
+      "shape": "竖幅 4:3 裁切，上缘一角被胶带压住"
+    },
+    {
+      "path": "/images/record-notebook.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/4238517/pexels-photo-4238517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/pencil-on-a-notebook-4238517/",
+      "license": "pexels-license",
+      "attribution": "Ivan S via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "record",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "横幅 3:2，右缘与右侧卡片组对齐，圆角 16px；不加边框，靠白底卡片与灰底的关系分开。",
+      "shape": "横幅 3:2"
+    },
+    {
+      "path": "/images/stages-floor.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/3912436/pexels-photo-3912436.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/little-boy-crawling-on-the-floor-3912436/",
+      "license": "pexels-license",
+      "attribution": "Gustavo Fring via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "stages",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "与四段年龄的横排格子同一行的右侧，做成 3:4 竖幅，四格内容在左、照片在右，手机上照片落到格子之后。",
+      "shape": "竖幅 3:4"
+    },
+    {
+      "path": "/images/visit-nightstand.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/17378218/pexels-photo-17378218.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/lamp-and-alarm-clock-in-bedroom-17378218/",
+      "license": "pexels-license",
+      "attribution": "Jakub Zerdzicki via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "visit",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "与「就医时机」那一栏并置的小横幅，2:1 裁切，圆角 16px，灯色的暖光只在这一张照片里出现，不扩散到页面。",
+      "shape": "横幅 2:1"
+    },
+    {
+      "path": "/images/checkup-tape.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/39081597/pexels-photo-39081597.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/vintage-wooden-table-with-measuring-tape-39081597/",
+      "license": "pexels-license",
+      "attribution": "Jahra Tasfia Reza via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/shengao-tizhong/",
+      "sectionId": "how-to-read",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "与左侧三张读法卡顶边对齐的竖幅照片，圆角 16px，不加边框，手机上一律落到卡片之后。",
+      "shape": "竖幅 4:5"
+    },
+    {
+      "path": "/images/entities/plan-free.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-family-monthly.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-family-monthly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-family-yearly.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-family-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-multi-monthly.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-multi-monthly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-multi-yearly.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-multi-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-bundle-36m.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-bundle-36m",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#F1F4F3;--surface:#FFFFFF;--text:#10292B;--muted:#4A5F60;--accent:#0F6B62;--accent-ink:#FFFFFF;--warn:#B4413C;--line:#D6E0DE;--space-related:8px;--space-group:20px;--space-section:64px;--radius:16px;--radius-sm:10px;--measure:36em;--container:1200px;--font-display:\"Noto Serif SC\",\"Songti SC\",\"STSong\",\"SimSun\",Georgia,serif;--font-body:\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans SC\",system-ui,sans-serif;--step-1:14px;--step-2:17px;--step-3:19px;--step-4:26px;--step-5:clamp(32px,3.6vw,44px)}\nhtml{-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--background);color:var(--text);font:400 var(--step-2)/1.85 var(--font-body);text-wrap:pretty}\nh1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:0;line-height:1.32;text-wrap:balance;margin:0}\nh1{font-size:var(--step-5)}h2{font-size:var(--step-4)}h3{font-size:var(--step-3)}\np,li{max-width:var(--measure)}\na{color:var(--accent)}\n:focus-visible{outline:3px solid var(--warn);outline-offset:3px}\n.wrap{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\n.stage{background:var(--accent);color:var(--accent-ink)}\n.stage a{color:#FFFFFF}\n.card{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:clamp(16px,2.2vw,26px)}\n.btn{min-height:48px;padding:0 24px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:600 var(--step-3)/1 var(--font-body);cursor:pointer;transition:background .18s cubic-bezier(.2,.7,.3,1),transform .18s}\n.btn:hover{background:#0B574F}\n.btn:active{background:#08443E;transform:translateY(1px)}\n.btn[aria-disabled=\"true\"]{background:#7FA9A4;cursor:not-allowed}\n.field{width:100%;min-height:48px;padding:0 14px;border:2px solid #7FA9A4;border-radius:12px;background:var(--surface);color:var(--text);font:400 var(--step-2)/1.4 var(--font-body)}\n.field:hover{border-color:var(--accent)}\n.field:focus-visible{outline:3px solid var(--warn);outline-offset:2px;border-color:var(--accent)}\n.field[aria-invalid=\"true\"]{border-color:var(--warn)}\n.seg{display:inline-flex;border:2px solid #7FA9A4;border-radius:12px;overflow:hidden}\n.seg button{min-height:48px;padding:0 20px;border:0;background:var(--surface);color:var(--text);font:600 var(--step-2)/1 var(--font-body);cursor:pointer}\n.seg button[aria-pressed=\"true\"]{background:var(--accent);color:var(--accent-ink)}\n.seg button:hover:not([aria-pressed=\"true\"]){background:#E4EDEB}\n.band{position:relative;height:14px;border-radius:999px;background:#DCE7E5}\n.band-range{position:absolute;top:0;height:14px;border-radius:999px;background:#9CC3BE}\n.band-mid{position:absolute;top:-3px;width:2px;height:20px;background:var(--accent)}\n.band-dot{position:absolute;top:-4px;width:22px;height:22px;border-radius:50%;background:var(--warn);border:3px solid #FFFFFF;transition:left .26s cubic-bezier(.2,.7,.3,1)}\n.note{color:var(--muted);font-size:var(--step-1);line-height:1.7}\n@media (max-width:900px){h1{font-size:32px}.wrap{padding-inline:16px}}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "monthly-guide",
-    "growth-band"
+    "executableCapabilityIds": [
+      "contact-message",
+      "monthly-guide",
+      "growth-band"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"],
   "ogImage": "/images/measure-length.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "工具",
-    "links": [
-      {
-        "label": "当月指引",
-        "href": "/"
-      },
-      {
-        "label": "身高体重对照",
-        "href": "/shengao-tizhong/"
-      }
-    ]
-  },
-  {
-    "title": "方案与帮助",
-    "links": [
-      {
-        "label": "价格",
-        "href": "/pricing/"
-      },
-      {
-        "label": "联系我们",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "条款",
-    "links": [
-      {
-        "label": "隐私政策",
-        "href": "/privacy/"
-      },
-      {
-        "label": "使用条款",
-        "href": "/terms/"
-      }
+    {
+      "title": "工具",
+      "links": [
+        {
+          "label": "当月指引",
+          "href": "/"
+        },
+        {
+          "label": "身高体重对照",
+          "href": "/shengao-tizhong/"
+        }
+      ]
+    },
+    {
+      "title": "方案与帮助",
+      "links": [
+        {
+          "label": "价格",
+          "href": "/pricing/"
+        },
+        {
+          "label": "联系我们",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "条款",
+      "links": [
+        {
+          "label": "隐私政策",
+          "href": "/privacy/"
+        },
+        {
+          "label": "使用条款",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "本站由个人独立运营，与任何医院、疾控机构、母婴平台没有隶属或合作关系；内容按月龄整理，供参考，不构成诊断或用药建议。孩子出现就医提示里的情况，请直接看医生。",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "本站由个人独立运营，与任何医院、疾控机构、母婴平台没有隶属或合作关系；内容按月龄整理，供参考，不构成诊断或用药建议。孩子出现就医提示里的情况，请直接看医生。"
 }
