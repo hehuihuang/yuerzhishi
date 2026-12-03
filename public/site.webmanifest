@@ -1,0 +1,16 @@
+{
+  "name": "育儿知识",
+  "short_name": "育儿知识",
+  "description": "输入宝宝生日，立刻读到这个月要注意什么、吃什么、做什么，以及什么情况该去医院。0–3 岁逐月指引，身高体重参考区间在浏览器里当场算，每条都标来源和更新日期。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f1f4f3",
+  "theme_color": "#f1f4f3",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

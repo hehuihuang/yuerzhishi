@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T07:21:20.021Z",
+  "assets": {
+    "/images/checkup-tape.png": {
+      "path": "/images/checkup-tape.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A soft measuring tape with visible numbers is draped over the edge of a worn wooden table, with small blurry objects in the background.",
+      "subjectTags": [
+        "measuring-tape",
+        "wooden-table",
+        "numbers",
+        "close-up",
+        "sewing",
+        "tools"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T07:21:20.021Z",
+      "sourceEtag": "8c0046b4255a93f7ec92107a84fd8e0e"
+    },
+    "/images/measure-length.png": {
+      "path": "/images/measure-length.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A close-up of an infant's toes emerging from folded pink and white fabric, with shallow focus and soft lighting.",
+      "subjectTags": [
+        "baby",
+        "toes",
+        "fabric",
+        "close-up",
+        "soft-focus"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T07:21:20.021Z",
+      "sourceEtag": "005839382bf70eb80c5eee8e048ee63a"
+    },
+    "/images/record-notebook.png": {
+      "path": "/images/record-notebook.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "An open notebook with handwritten notes and a pen rests on a dark green surface; part of a table leg is visible at lower left.",
+      "subjectTags": [
+        "notebook",
+        "handwriting",
+        "pen",
+        "table",
+        "close-up"
+      ],
+      "composition": "full-scene",
+      "textDensity": "heavy",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T07:21:20.021Z",
+      "sourceEtag": "283e6b6e3254f5ee46a178214b5e0a48"
+    },
+    "/images/stages-floor.png": {
+      "path": "/images/stages-floor.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "An infant in a plaid shirt crawls on a light-colored floor in a living room; an adult sits blurred in the background near a sofa and plant.",
+      "subjectTags": [
+        "baby",
+        "crawling",
+        "living-room",
+        "adult",
+        "floor",
+        "plaid"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T07:21:20.021Z",
+      "sourceEtag": "a04a25c41d1aeed9c5377019a017f257"
+    },
+    "/images/visit-nightstand.png": {
+      "path": "/images/visit-nightstand.png",
+      "width": 1880,
+      "height": 884,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A glowing woven table lamp and a digital clock showing 15:11 sit on a nightstand; a bed is blurred in the background.",
+      "subjectTags": [
+        "lamp",
+        "clock",
+        "nightstand",
+        "bedroom",
+        "warm-light"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T07:21:20.021Z",
+      "sourceEtag": "d7f99de767ccc576f5c0160de387cd7e"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-03T07:21:20.021Z"
+  }
+}

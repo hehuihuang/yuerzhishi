@@ -1,0 +1,17 @@
+{
+  "available": [
+    "/images/checkup-tape.png",
+    "/images/measure-length.png",
+    "/images/record-notebook.png",
+    "/images/stages-floor.png",
+    "/images/vision-manifest.json",
+    "/images/visit-nightstand.png",
+    "/images/entities/plan-free.svg",
+    "/images/entities/plan-family-monthly.svg",
+    "/images/entities/plan-family-yearly.svg",
+    "/images/entities/plan-multi-monthly.svg",
+    "/images/entities/plan-multi-yearly.svg",
+    "/images/entities/plan-bundle-36m.svg"
+  ],
+  "missing": []
+}

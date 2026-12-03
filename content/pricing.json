@@ -1,0 +1,310 @@
+{
+  "title": "育儿知识价格：免费读到几岁、付费买什么",
+  "description": "育儿知识价格：免费版免登录读月龄要点，家庭版、多宝版与36个月合集买断给每月提醒、可打印清单与宝宝档案，价格与额度一次看清。",
+  "h1": "价格：免费版够读到，付费版买提醒与合集",
+  "heroText": "免费版每个家长都能用，不用注册。下面三档付费方案是给想提前收到「要注意」提醒、想把「吃什么」「做什么」打印出来贴在冰箱上的家庭：哪一档、每月能打印几张、能存几个宝宝，都在卡片和对照表里。想先知道这个月该看什么，从[宝宝身高体重对照](/shengao-tizhong/)开始，或先打开[育儿知识主页](/)读免费内容。",
+  "ctas": [
+    {
+      "label": "免费开始阅读",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "订阅家庭版（按月）",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "family-monthly",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "四档方案怎么选",
+      "body": "按要免费、家里有几个宝宝、要不要每月收到提醒来选。卡片上是实付金额，年付的折算月价在对照表里。",
+      "items": [
+        {
+          "title": "免费版",
+          "body": "今天就想看看这个月该注意什么。不用付款，打开就能读。"
+        },
+        {
+          "title": "家庭版",
+          "body": "一个宝宝的家长，想每月按时收到提醒，想把清单打印出来。每月 $2.90，或按年 $29。"
+        },
+        {
+          "title": "多宝版",
+          "body": "双胞胎或两个孩子的家庭，宝宝档案和提醒邮件都按人数给。每月 $5.90，或按年 $59。最受欢迎。"
+        },
+        {
+          "title": "36 个月合集买断",
+          "body": "一次性买齐，不想订阅。$12 付一次，365 天内清单与合集 PDF 合计可下载 5 次，不含提醒邮件。"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "四档对照表",
+      "body": "同一件事在各方案里差多少，看这张表。年付两行的括号里是折合月价，省下的比例早买早算。",
+      "items": [
+        {
+          "title": "家庭版按年",
+          "body": "适合打算用满 0–3 岁这段时间、不想每月对账的家庭。"
+        },
+        {
+          "title": "多宝版按年",
+          "body": "适合两个孩子年龄差得远、要同时盯两份月龄提醒的家庭。"
+        }
+      ],
+      "table": {
+        "caption": "免费版、家庭版、多宝版与合集买断的权益对照",
+        "columns": [
+          "方案",
+          "计费方式",
+          "可读月龄页",
+          "每月可打印清单",
+          "可保存宝宝档案",
+          "每月提醒邮件"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "免费版",
+              "$0",
+              "37",
+              "—",
+              "0",
+              "0"
+            ],
+            "status": "working",
+            "recordKey": "plan-free",
+            "observedAt": "2026-12-03T01:42:31.030Z"
+          },
+          {
+            "cells": [
+              "家庭版（按月）",
+              "$2.90 / 月",
+              "37",
+              "37",
+              "1",
+              "1"
+            ],
+            "status": "working",
+            "recordKey": "plan-family-monthly",
+            "observedAt": "2026-12-03T01:42:31.030Z"
+          },
+          {
+            "cells": [
+              "家庭版（按年）",
+              "$29 / 年（折合 $2.42 / 月，省 17%）",
+              "37",
+              "37",
+              "1",
+              "1"
+            ],
+            "status": "working",
+            "recordKey": "plan-family-yearly",
+            "observedAt": "2026-12-03T01:42:31.030Z"
+          },
+          {
+            "cells": [
+              "多宝版（按月）",
+              "$5.90 / 月",
+              "37",
+              "37",
+              "3",
+              "3"
+            ],
+            "status": "working",
+            "recordKey": "plan-multi-monthly",
+            "observedAt": "2026-12-03T01:42:31.030Z"
+          },
+          {
+            "cells": [
+              "多宝版（按年）",
+              "$59 / 年（折合 $4.92 / 月，省 17%）",
+              "37",
+              "37",
+              "3",
+              "3"
+            ],
+            "status": "working",
+            "recordKey": "plan-multi-yearly",
+            "observedAt": "2026-12-03T01:42:31.030Z"
+          },
+          {
+            "cells": [
+              "36 个月合集买断",
+              "$12 一次",
+              "37",
+              "37",
+              "—",
+              "0（365 天内合集 PDF 共 5 次）"
+            ],
+            "status": "working",
+            "recordKey": "plan-bundle-36m",
+            "observedAt": "2026-12-03T01:42:31.030Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03T01:42:31.030Z"
+      }
+    },
+    {
+      "id": "free",
+      "title": "免费版到底能做什么",
+      "body": "免费版不是试用期，不设到期，也不要求填写生日以外的信息。它就是每个月龄页本身：要注意什么、吃什么、做什么，读完自己记下来。",
+      "items": [
+        {
+          "title": "免费版不给的东西",
+          "body": "提醒邮件、可打印清单和保存在浏览器里的宝宝档案。这三样是付费方案唯一多出来的部分，内容本身免费版一份不少。"
+        },
+        {
+          "title": "先试再买",
+          "body": "想知道宝宝的身高体重在参考区间哪里，用[宝宝身高体重对照](/shengao-tizhong/)当场就能看；也可以回[育儿知识主页](/)读这个月的内容，再决定要不要提醒。"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "title": "付款与取消",
+      "body": "付款走 Stripe 的安全结账页，本站不保存卡号。订阅可以随时在账户里取消，取消后当期结束前仍能使用。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "免费版和付费版的内容一样吗？",
+      "answer": "一样。每个月龄的「要注意」「吃什么」「做什么」免费版全都读得到，付费多出的是提醒邮件、可打印清单和宝宝档案这三样省事的工具。"
+    },
+    {
+      "question": "用什么方式付款？扣款是自动的吗？",
+      "answer": "通过 Stripe 的结账页用银行卡付款。订阅档位按你选的周期自动续费，买断的合集只扣一次，不会续费。"
+    },
+    {
+      "question": "可以把按月改成按年吗？",
+      "answer": "可以。在账户里切换周期后，从下一个计费周期起按新年付价格收费。已付的当期不重复收费。"
+    },
+    {
+      "question": "怎么取消订阅？",
+      "answer": "在账户的订阅设置里点取消即可，取消后不再续费。当期剩余时间内仍可阅读和打印，到期后回到免费版。"
+    },
+    {
+      "question": "付费后想退款怎么办？",
+      "answer": "通过[联系我们](/contact/)的订阅一栏留言，写明购买时间和订单号。我们会按使用情况判断能否退款，并在回复中说明结果；已下载的合集按已使用的额度处理。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://yuerzhishi.com/pricing/#webpage",
+        "url": "https://yuerzhishi.com/pricing/",
+        "name": "育儿知识价格：免费读到几岁、付费买什么",
+        "inLanguage": "zh-CN",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "育儿知识",
+          "url": "https://yuerzhishi.com/"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://yuerzhishi.com/pricing/#plans",
+        "name": "育儿知识付费方案",
+        "description": "给 0–3 岁家庭用的月龄提醒、可打印清单与宝宝档案订阅方案。",
+        "brand": {
+          "@type": "Brand",
+          "name": "育儿知识"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "家庭版",
+            "price": "2.90",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://yuerzhishi.com/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "家庭版（按年）",
+            "price": "29.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://yuerzhishi.com/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "多宝版",
+            "price": "5.90",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://yuerzhishi.com/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "多宝版（按年）",
+            "price": "59.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://yuerzhishi.com/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "36 个月合集买断",
+            "price": "12.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://yuerzhishi.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://yuerzhishi.com/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "免费版和付费版的内容一样吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "一样。每个月龄的「要注意」「吃什么」「做什么」免费版全都读得到，付费多出的是提醒邮件、可打印清单和宝宝档案这三样省事的工具。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "用什么方式付款？扣款是自动的吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "通过 Stripe 的结账页用银行卡付款。订阅档位按你选的周期自动续费，买断的合集只扣一次，不会续费。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "可以把按月改成按年吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。在账户里切换周期后，从下一个计费周期起按新年付价格收费。已付的当期不重复收费。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "怎么取消订阅？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在账户的订阅设置里点取消即可，取消后不再续费。当期剩余时间内仍可阅读和打印，到期后回到免费版。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "付费后想退款怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "通过联系我们页的订阅一栏留言，写明购买时间和订单号。我们会按使用情况判断能否退款，并在回复中说明结果；已下载的合集按已使用的额度处理。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
