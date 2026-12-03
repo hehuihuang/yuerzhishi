@@ -61,4 +61,10 @@ h1,h2,h3{text-wrap:balance}
    questions line up with the clause text instead of the numbers. */
 .doc-flow>.doc-flow-head,.doc-flow>.faq{padding-left:42px}
 @media (max-width:1020px){.doc-flow>.doc-flow-head,.doc-flow>.faq{padding-left:30px}}
+
+/* ---------- phone: faq answers read on two lines, not one word a line ---------- */
+@media (max-width:520px){
+  .faq-item{padding-left:10px;padding-right:10px}
+  .faq-item .faq-a{font-size:14px}
+}
 `;
