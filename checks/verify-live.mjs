@@ -75,12 +75,29 @@ async function runMonthlyGuide(page, label) {
   // start not-ready or answers the press with what is still missing.
   let explains = notReady === "true";
   if (!explains) {
-    await primary.click();
-    explains = await page
-      .locator(".tool-error, .tool-warn, [role=alert], [role=status]")
-      .first()
-      .isVisible()
-      .catch(() => false);
+    // Any visible message counts: .first() picked a hidden node ahead of the real one,
+    // and a press before hydration answered nothing, so a correct page read as failed.
+    const sel = ".tool-error, .tool-warn, [role=alert], [role=status]";
+    const anyVisible = async () => {
+      const loc = page.locator(sel);
+      const n = await loc.count().catch(() => 0);
+      for (let i = 0; i < n; i++) {
+        const el = loc.nth(i);
+        if (await el.isVisible().catch(() => false)) return ((await el.innerText().catch(() => "")) || "").trim();
+      }
+      return "";
+    };
+    for (let attempt = 0; attempt < 3 && !explains; attempt++) {
+      if (attempt > 0) {
+        await page.waitForLoadState("networkidle").catch(() => {});
+        await page.waitForTimeout(300);
+      }
+      await primary.click().catch(() => {});
+      for (let tick = 0; tick < 10 && !explains; tick++) {
+        explains = await anyVisible();
+        if (!explains) await page.waitForTimeout(100);
+      }
+    }
   }
   record(label + " start guarded before input", explains, "aria-disabled=" + notReady + "; explained=" + explains);
 
