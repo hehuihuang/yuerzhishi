@@ -81,7 +81,11 @@ export function SiteHeader({ config = {}, current }: { config?: SiteChromeConfig
   const currentPath = current ?? pathname ?? "";
 
   return (
-    <header className="site-header">
+    <>
+      <a className="skip-link" href="#main">
+        {t.skipToContent}
+      </a>
+      <header className="site-header">
       <div className="wrap head-inner">
         <Link className="brand" href="/" aria-label={t.homeLink}>
           {config.brandLogo ? (
@@ -137,7 +141,8 @@ export function SiteHeader({ config = {}, current }: { config?: SiteChromeConfig
           </div>
         </details>
       </div>
-    </header>
+      </header>
+    </>
   );
 }
 
@@ -152,6 +157,11 @@ export function SiteFooter({ config = {} }: { config?: SiteChromeConfig }) {
         <div className="foot-brand">
           <p className="foot-name">{brand}</p>
           <p className="foot-note">{config.footerNote}</p>
+          <p className="foot-note foot-built">
+            <a href="https://shipsite.ai" rel="noopener noreferrer">
+              由 ShipSite 构建
+            </a>
+          </p>
         </div>
         {groups.map((group) => (
           <nav className="foot-group" key={group.title} aria-label={group.title}>
@@ -183,9 +193,6 @@ export function SiteShell({
   const t = uiStringsFor(config?.language ?? "zh-CN");
   return (
     <>
-      <a className="skip-link" href="#main">
-        {t.skipToContent}
-      </a>
       <SiteHeader config={config} current={current} />
       {children}
       <SiteFooter config={config} />

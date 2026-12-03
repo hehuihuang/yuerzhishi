@@ -73,7 +73,7 @@ async function runMonthlyGuide(page, label) {
   const notReady = await primary.getAttribute("aria-disabled");
   // P17: the start button is never a dead grey control. An empty form either marks
   // start not-ready or answers the press with what is still missing.
-  let explains = notReady === "true";
+  let explains = notReady === "true" ? "start button marked not-ready before input" : "";
   if (!explains) {
     // Any visible message counts: .first() picked a hidden node ahead of the real one,
     // and a press before hydration answered nothing, so a correct page read as failed.
@@ -99,7 +99,9 @@ async function runMonthlyGuide(page, label) {
       }
     }
   }
-  record(label + " start guarded before input", explains, "aria-disabled=" + notReady + "; explained=" + explains);
+  // A visible explanation is the pass, so record the boolean: when `ok` held the
+  // message itself a correct page's guard read as a failure.
+  record(label + " start guarded before input", explains.length > 0, "aria-disabled=" + notReady + "; explained=" + explains);
 
   await page.fill("#birthday", birthday);
   // optional measurements, if the page exposes them

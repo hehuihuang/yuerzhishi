@@ -232,16 +232,30 @@ export function MonthlyGuideTool({ t, idPrefix = "monthly" }: { t: Strings; idPr
   /** The month's "see a doctor" red flags — shown for every month 0–36, printed with the list. */
   const redFlags = result ? redFlagsForMonth(result.months) : null;
 
-  /** Every key claim carries the line that says where it comes from and when it was checked. */
-  const sourceLine = (claim: string, who: string, href: string) => (
-    <p className="block-source">
-      {claim} · {t.monthlySourceLabel}
-      <a href={href} target="_blank" rel="noopener noreferrer">
-        {who}
-      </a>
-      {t.monthlySourceChecked}
-    </p>
-  );
+  /**
+   * Every key claim carries the line that says where it comes from and when it
+   * was checked. The link itself appears once per source in a result: the
+   * sections that cite the same page name it in plain text, so the visitor sees
+   * one control per destination instead of three identical ones.
+   */
+  const citedSources = new Set<string>();
+  const sourceLine = (claim: string, who: string, href: string) => {
+    const first = !citedSources.has(href);
+    citedSources.add(href);
+    return (
+      <p className="block-source">
+        {claim} · {t.monthlySourceLabel}
+        {first ? (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {who}
+          </a>
+        ) : (
+          <span>{who}</span>
+        )}
+        {t.monthlySourceChecked}
+      </p>
+    );
+  };
 
   return (
     <div
@@ -274,7 +288,7 @@ export function MonthlyGuideTool({ t, idPrefix = "monthly" }: { t: Strings; idPr
               type="text"
               inputMode="numeric"
               autoComplete="bday"
-              placeholder={t.birthdayPlaceholder}
+              placeholder="年-月-日"
               value={birthday}
               aria-describedby={fieldId("hint")}
               onChange={(event) => setBirthday(event.target.value)}

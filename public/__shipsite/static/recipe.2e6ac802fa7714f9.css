@@ -306,6 +306,25 @@ h1,h2,h3{text-wrap:balance}
 .footer-updated time{font-variant-numeric:tabular-nums}
 .plan-soon{margin:14px 0 0;font-size:14px;color:var(--ink-soft);background:var(--surface);border-radius:10px;padding:10px 12px;text-align:center}
 
+/* ---------- the tool card keeps an edge on every ground ---------- */
+/* On the phone the hero's accent ground is gone, so a white card on the page's
+   white ground read as no box at all: its border has to show all round. */
+.hero-card{border:1px solid rgba(12,59,55,.18);box-shadow:0 16px 34px -28px rgba(12,59,55,.55)}
+
+/* ---------- the home growth block shares the hero's column line ---------- */
+/* The card's own inset pushed its text 26px right of every other block and its
+   tool panel 38px left of the hero card's edge; on the home the tool carries its
+   own surface, so the wrapper adds no padding and the grid matches the hero. */
+.home-growth .grow-card{padding:0;background:transparent;border:0;box-shadow:none}
+@media (min-width:1021px){
+  .home-growth .grow-grid{grid-template-columns:minmax(0,1fr) minmax(0,600px);column-gap:clamp(20px,3.4vw,52px)}
+}
+
+/* Terms document: the clause numbers hang in a gutter, so the page head and the
+   questions line up with the clause text instead of the numbers. */
+.doc-flow>.doc-flow-head,.doc-flow>.faq{padding-left:42px}
+@media (max-width:1020px){.doc-flow>.doc-flow-head,.doc-flow>.faq{padding-left:30px}}
+
 
 /* ---------- inner-page hero band: a tone step of the brand, not a wash ---------- */
 .page-hero{padding-block:clamp(22px,3vw,36px) clamp(18px,2.6vw,28px);background:#F1F7F5}
